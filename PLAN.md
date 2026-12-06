@@ -45,7 +45,7 @@
 | 4 | **Event** | title, slug, description, **images** (plusieurs uploads), startAt, endAt, status «enumeration», createdAt | ◆ 0..* TicketType |
 | 5 | **TicketType** | name (Standard, VIP…), price DECIMAL(10,2), quantity | N–1 Event, N–1 Zone, 1..1 → 0..* ReservationItem |
 | 6 | **Reservation** | reference (unique), status «enumeration» (en attente / confirmée / annulée), total, createdAt | N–1 User, ◆ 1..* ReservationItem, 0..1 Payment, 0..1 Review |
-| 7 | **ReservationItem** | quantity, unitPrice | N–1 TicketType, ◆ 1..* Ticket |
+| 7 | **ReservationItem** | quantity, unitPrice | N–1 TicketType, ◆ 0..* Ticket |
 | 8 | **Ticket** | serialNumber (unique), qrCode, pdfFile | N–1 ReservationItem (zone déduite du type de billet) |
 | 9 | **Payment** | stripeSessionId, amount, currency, status «enumeration», paidAt, createdAt | 1..1 Reservation |
 | 10 | **Review** | rating (1 à 5), comment, isApproved, createdAt | 1..1 Reservation |
@@ -62,7 +62,7 @@ classDiagram
     User "1..1" -- "0..*" Reservation : passe
     Reservation "1..1" *-- "1..*" ReservationItem : contient
     TicketType "1..1" -- "0..*" ReservationItem : est réservé dans
-    ReservationItem "1..1" *-- "1..*" Ticket : génère
+    ReservationItem "1..1" *-- "0..*" Ticket : génère
     Reservation "1..1" -- "0..1" Payment : est payée par
     Reservation "1..1" -- "0..1" Review : reçoit
     class EventStatus { <<enumeration>> BROUILLON; PUBLIE; ANNULE }
@@ -74,7 +74,7 @@ classDiagram
 
 - **Zone :** chaque type de billet correspond à **une zone** du lieu. Par exemple, VIP → Chaises à 80 DT, Standard → Pelouse à 30 DT. La zone d'un ticket se déduit donc de son type de billet.
 - **Réservation :** une réservation concerne **un seul événement**. Le panier se vide si l'on ajoute un billet d'un autre événement. L'avis et le paiement se rattachent donc sans ambiguïté à la réservation.
-- **Ticket :** un ticket par place achetée, relié directement à ReservationItem. Une ligne « 3 × Standard » génère 3 tickets.
+- **Ticket :** un ticket par place achetée, généré une fois la réservation confirmée (donc 0..*), relié directement à ReservationItem. Une ligne « 3 × Standard » génère 3 tickets.
 - **Images :** un tableau de noms de fichiers. La première image est l'affiche principale.
 
 **Règles métier :**

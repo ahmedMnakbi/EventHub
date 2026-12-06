@@ -9,6 +9,7 @@ Les visiteurs consultent des événements (concerts, conférences, festivals…)
 |---|---|
 | [PLAN.md](PLAN.md) | Choix du thème, modélisation, règles métier, répartition du travail, étapes |
 | [DEMO.md](DEMO.md) | Scénario de démonstration de l'état actuel pour le professeur |
+| [docs/](docs/README.md) | Cahier des charges, cas d'utilisation et diagramme de classes (PDF) |
 
 ## Avancement
 
