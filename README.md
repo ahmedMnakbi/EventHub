@@ -7,8 +7,10 @@ Les visiteurs consultent des événements (concerts, conférences, festivals…)
 
 | Document | Contenu |
 |---|---|
-| [PLAN.md](PLAN.md) | Choix du thème, modélisation, règles métier, répartition du travail, étapes |
+| [PLAN.md](PLAN.md) | Choix du thème, modélisation, règles métier, étapes |
 | [DEMO.md](DEMO.md) | Scénario de démonstration de l'état actuel pour le professeur |
+| [REPARTITION.md](REPARTITION.md) | Découpage du projet entre les trois membres |
+| [TACHES.md](TACHES.md) | Tâches de chaque membre, à cocher |
 | [docs/](docs/README.md) | Cahier des charges, cas d'utilisation et diagramme de classes (PDF) |
 
 ## Avancement

@@ -125,11 +125,13 @@ classDiagram
 
 | Membre | Responsabilités |
 |---|---|
-| **Ahmed Mnakbi** | Initialisation du projet et du dépôt git, User et sécurité (inscription, login, compte, rôles, throttling, Nelmio), layouts front et admin, CRUD Category et Venue, déploiement |
-| **Saker Fradi** | Event (images) et TicketType (CRUD admin), catalogue client avec recherche, filtres et pagination, page détail, Review et modération |
-| **Khaled Lourimi** | Panier en session, checkout vers Reservation et ReservationItem, paiement Stripe, tickets (QR code, PDF), « Mes réservations » et ReservationVoter, gestion admin des réservations et des clients, dashboard de statistiques |
+| **Ahmed Mnakbi** | Base du projet, User et sécurité, layouts, CRUD Category, Venue, Zone, Event (images) et TicketType, durcissement, déploiement |
+| **Khaled Lourimi** | Panier, Reservation et ReservationItem, « Mes réservations » et ReservationVoter, paiement Stripe (Payment), administration des réservations et des clients |
+| **Saker Fradi** | Catalogue client (recherche, filtres, page détail), tickets (QR code, PDF), avis et modération, statistiques, données de démo et pages d'erreur |
 
-Workflow git : une branche `main` protégée, une branche par fonctionnalité (`feature/auth`, `feature/events`…), une Pull Request par fonctionnalité, et des commits signés au nom de chaque membre.
+Le détail est dans [REPARTITION.md](REPARTITION.md) (découpage et ordre de travail) et [TACHES.md](TACHES.md) (tâches de chacun).
+
+Workflow git : une branche par fonctionnalité (`feature/auth`, `feature/events`…), une Pull Request par fonctionnalité vers `main`, et des commits faits par chaque membre pour son propre travail.
 
 ## 7. Étapes pas à pas
 
