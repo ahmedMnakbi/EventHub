@@ -1,0 +1,127 @@
+<div class="cover"><h1>EventHub</h1><p class="t">Billetterie et réservation d'événements</p>
+<p class="d">Cahier des charges</p>
+<p>Module : Développement des applications sécurisées</p><p>Équipe : <b>Ahmed Mnakbi</b> · <b>Saker Fradi</b> · <b>Khaled Lourimi</b></p>
+<p>Version finale corrigée – décembre 2026</p></div>
+
+<h2>1. Présentation du projet</h2>
+<h3>1.1 Contexte</h3>
+<p>Le public d'un concert, d'une conférence ou d'un festival doit pouvoir trouver l'événement, connaître les places restantes et acheter son billet en ligne. L'organisateur doit pouvoir publier ses événements, maîtriser le nombre de places mises en vente et suivre ses ventes.</p>
+<p>EventHub est une application web Symfony qui répond à ces deux besoins : un <b>site client</b> pour consulter et réserver, et un <b>back-office</b> pour administrer.</p>
+<h3>1.2 Objectifs</h3>
+<ul>
+<li>Permettre à un client de rechercher un événement, de réserver des billets, de les payer et de recevoir ses tickets.</li>
+<li>Permettre à un administrateur de gérer le contenu du site, les réservations et les clients, et de suivre l'activité par des statistiques.</li>
+<li>Garantir la sécurité des données et des échanges (XSS, injection SQL, CSRF, contrôle d'accès).</li>
+</ul>
+<h3>1.3 Périmètre</h3>
+<p><b>Inclus :</b> catalogue, comptes clients, panier, réservation, paiement en ligne en mode test, tickets avec QR code et PDF, avis, administration et statistiques.</p>
+<p><b>Exclus :</b> encaissement réel, application mobile native, choix d'un siège numéroté, scan des tickets à l'entrée, espace dédié aux organisateurs externes.</p>
+
+<h2>2. Acteurs</h2>
+<table><thead><tr><th>Acteur</th><th>Rôle</th></tr></thead>
+<tr><td class="id">Visiteur</td><td>Consulte le catalogue et crée un compte.</td></tr>
+<tr><td class="id">Client</td><td>Visiteur inscrit et connecté : réserve, paie, gère son compte et ses réservations, donne son avis.</td></tr>
+<tr><td class="id">Administrateur</td><td>Gère le contenu, les réservations, les clients et les avis ; consulte les statistiques.</td></tr>
+<tr><td class="id">Stripe</td><td>Système externe : encaisse le paiement (mode test) et confirme son résultat.</td></tr></table>
+
+<h2 class="np">3. Besoins fonctionnels</h2>
+<h3>3.1 Site client</h3>
+<table><thead><tr><th>N°</th><th>Fonctionnalité</th><th>Description</th></tr></thead>
+<tr><td class="id">C1</td><td>Inscription et connexion</td><td>Créer un compte, se connecter, se déconnecter.</td></tr>
+<tr><td class="id">C2</td><td>Mon compte</td><td>Consulter et modifier son profil, changer son mot de passe.</td></tr>
+<tr><td class="id">C3</td><td>Catalogue</td><td>Afficher les événements publiés, avec pagination et prix « à partir de ».</td></tr>
+<tr><td class="id">C4</td><td>Recherche et filtres</td><td>Par mot-clé, catégorie, ville, période et prix maximum, avec tri.</td></tr>
+<tr><td class="id">C5</td><td>Détail d'un événement</td><td>Images, description, lieu, dates, types de billets avec zone, prix et places restantes, avis approuvés.</td></tr>
+<tr><td class="id">C6</td><td>Panier</td><td>Ajouter, modifier, retirer des billets d'un même événement.</td></tr>
+<tr><td class="id">C7</td><td>Réservation et paiement</td><td>Valider le panier, vérifier les places, payer avec Stripe.</td></tr>
+<tr><td class="id">C8</td><td>Tickets</td><td>Un ticket par place, avec numéro de série, QR code et PDF à télécharger.</td></tr>
+<tr><td class="id">C9</td><td>Mes réservations</td><td>Liste, détail, annulation si l'événement n'a pas encore eu lieu.</td></tr>
+<tr><td class="id">C10</td><td>Avis</td><td>Noter (1 à 5) et commenter une réservation confirmée.</td></tr></table>
+<h3>3.2 Back-office</h3>
+<table><thead><tr><th>N°</th><th>Fonctionnalité</th><th>Description</th></tr></thead>
+<tr><td class="id">A1</td><td>Catégories</td><td>Lister, rechercher, ajouter, modifier, supprimer.</td></tr>
+<tr><td class="id">A2</td><td>Lieux et zones</td><td>CRUD des lieux ; chaque lieu est découpé en zones (Chaises, Pelouse, Gradins…) avec leur capacité.</td></tr>
+<tr><td class="id">A3</td><td>Événements</td><td>CRUD avec téléversement de 1 à 8 images et statut (brouillon, publié, annulé).</td></tr>
+<tr><td class="id">A4</td><td>Types de billets</td><td>CRUD des billets d'un événement : nom, prix, quantité, zone.</td></tr>
+<tr><td class="id">A5</td><td>Réservations</td><td>Liste, filtres, détail, changement de statut.</td></tr>
+<tr><td class="id">A6</td><td>Clients</td><td>Liste, recherche, consultation des réservations, activation et désactivation d'un compte.</td></tr>
+<tr><td class="id">A7</td><td>Avis</td><td>Approuver ou supprimer un avis.</td></tr>
+<tr><td class="id">A8</td><td>Statistiques</td><td>Chiffre d'affaires, billets vendus, taux de remplissage, meilleurs événements, nouveaux clients.</td></tr></table>
+
+<h2 class="np">4. Règles de gestion</h2>
+<table><thead><tr><th>N°</th><th>Règle</th></tr></thead>
+<tr><td class="id">R1</td><td>Un événement n'est publiable que s'il a au moins un type de billet, et sa fin est postérieure à son début.</td></tr>
+<tr><td class="id">R2</td><td>La somme des capacités des zones ne dépasse pas la capacité du lieu. Un lieu sans zone ne peut pas accueillir d'événement.</td></tr>
+<tr><td class="id">R3</td><td>Un type de billet correspond à une zone du lieu de son événement. Le lieu d'un événement ne peut donc plus changer dès qu'il a des billets.</td></tr>
+<tr><td class="id">R4</td><td>Pour un événement, les billets mis en vente dans une zone ne dépassent pas la capacité de cette zone.</td></tr>
+<tr><td class="id">R5</td><td>Les billets vendus ne sont pas stockés : ils sont la somme des quantités des réservations non annulées. Places restantes = quantité − vendus.</td></tr>
+<tr><td class="id">R6</td><td>Une réservation concerne un seul événement. Son statut est : en attente, confirmée ou annulée.</td></tr>
+<tr><td class="id">R7</td><td>Les places sont contrôlées au moment de la réservation, dans une transaction, pour éviter toute survente.</td></tr>
+<tr><td class="id">R8</td><td>Une réservation est confirmée quand son paiement est validé par Stripe. Les tickets sont alors générés, un par place ; la zone d'un ticket est celle de son type de billet.</td></tr>
+<tr><td class="id">R9</td><td>Annuler une réservation remet ses places en vente.</td></tr>
+<tr><td class="id">R10</td><td>Un avis n'est possible que sur une réservation confirmée, avec un seul avis par réservation. Il est visible après approbation.</td></tr>
+<tr><td class="id">R11</td><td>Un client n'accède qu'à ses propres réservations et tickets.</td></tr>
+<tr><td class="id">R12</td><td>On ne supprime pas un événement, un type de billet ou une zone déjà réservés, ni une catégorie ou un lieu utilisés par un événement.</td></tr></table>
+
+<h2>5. Besoins non fonctionnels</h2>
+<h3>5.1 Sécurité</h3>
+<table><thead><tr><th>Menace</th><th>Protection exigée</th></tr></thead>
+<tr><td class="id">XSS</td><td>Échappement automatique de Twig, aucune saisie affichée sans échappement, politique CSP.</td></tr>
+<tr><td class="id">Injection SQL</td><td>Doctrine avec paramètres liés uniquement ; colonnes de tri limitées à une liste autorisée.</td></tr>
+<tr><td class="id">CSRF</td><td>Jeton sur tous les formulaires et sur toutes les actions (suppression, annulation, panier) ; aucune modification par une requête GET.</td></tr>
+<tr><td class="id">Vol de compte</td><td>Mots de passe hachés et robustes, limitation des tentatives de connexion, blocage des comptes désactivés.</td></tr>
+<tr><td class="id">Accès non autorisé</td><td>Rôles ROLE_USER et ROLE_ADMIN, vérification du propriétaire d'une réservation (Voter).</td></tr>
+<tr><td class="id">Fichier piégé</td><td>Contrôle du contenu réel (JPEG, PNG, WebP), 2 Mo maximum, nom généré par le serveur, exécution de scripts interdite.</td></tr>
+<tr><td class="id">Paiement</td><td>Aucune donnée bancaire sur notre serveur (Stripe Checkout), confirmation par notification signée, clés hors de git.</td></tr></table>
+<h3>5.2 Autres exigences</h3>
+<ul>
+<li><b>Ergonomie :</b> interface en français, responsive (mobile, tablette, ordinateur).</li>
+<li><b>Fiabilité :</b> validation de toutes les saisies côté serveur, pages d'erreur personnalisées.</li>
+<li><b>Exploitation :</b> application en mode production, hébergée gratuitement.</li>
+<li><b>Maintenance :</b> code versionné sur GitHub, une branche et une Pull Request par fonctionnalité, migrations de base de données.</li>
+</ul>
+
+<h2 class="np">6. Données</h2>
+<p>Le modèle compte <b>10 entités en plus de User</b>, pour 6 exigées. Il est détaillé dans le document « Diagramme de classes ».</p>
+<table><thead><tr><th>Entité</th><th>Contenu</th></tr></thead>
+<tr><td class="id">User</td><td>Compte client ou administrateur</td></tr>
+<tr><td class="id">Category</td><td>Catégorie d'événements (Concerts, Festivals…)</td></tr>
+<tr><td class="id">Venue</td><td>Lieu : adresse, ville, capacité</td></tr>
+<tr><td class="id">Zone</td><td>Partie d'un lieu, avec sa capacité</td></tr>
+<tr><td class="id">Event</td><td>Événement : titre, description, images, dates, statut</td></tr>
+<tr><td class="id">TicketType</td><td>Type de billet d'un événement : prix, quantité, zone</td></tr>
+<tr><td class="id">Reservation</td><td>Réservation d'un client : référence, statut, total</td></tr>
+<tr><td class="id">ReservationItem</td><td>Ligne de réservation : type de billet, quantité, prix unitaire</td></tr>
+<tr><td class="id">Ticket</td><td>Ticket d'une place : numéro de série, QR code, PDF</td></tr>
+<tr><td class="id">Payment</td><td>Paiement Stripe d'une réservation</td></tr>
+<tr><td class="id">Review</td><td>Avis sur une réservation</td></tr></table>
+
+<h2>7. Contraintes techniques</h2>
+<table>
+<tr><td class="id">Framework</td><td>Symfony 7.4 LTS, PHP 8.2</td></tr>
+<tr><td class="id">Base de données</td><td>MariaDB 10.4, Doctrine ORM et Migrations</td></tr>
+<tr><td class="id">Interface</td><td>Twig, Bootstrap 5, Stimulus ; Chart.js pour les statistiques</td></tr>
+<tr><td class="id">Paiement</td><td>Stripe Checkout en mode test, dans une devise prise en charge par Stripe</td></tr>
+<tr><td class="id">Administration</td><td>Développée à la main : les bundles d'administration (EasyAdmin…) sont interdits aux équipes de 3.</td></tr>
+<tr><td class="id">Versionnement</td><td>Git et GitHub ; chaque membre commite son travail</td></tr></table>
+
+<h2 class="np">8. Livrables et validation</h2>
+<h3>8.1 Livrables</h3>
+<ul>
+<li>Code source sur GitHub, avec le guide d'installation.</li>
+<li>Dossier <b>docs</b> : cahier des charges, cas d'utilisation, diagramme de classes.</li>
+<li>Application de démonstration en mode production.</li>
+</ul>
+<h3>8.2 Correspondance avec le sujet</h3>
+<table><thead><tr><th>Exigence du sujet</th><th>Réponse</th></tr></thead>
+<tr><td>Gérer les services ou produits, upload obligatoire</td><td>A1 à A4</td></tr>
+<tr><td>Gérer les réservations</td><td>A5</td></tr>
+<tr><td>Gérer les clients</td><td>A6</td></tr>
+<tr><td>Afficher des statistiques</td><td>A8</td></tr>
+<tr><td>S'inscrire, se connecter, consulter son compte</td><td>C1, C2</td></tr>
+<tr><td>Consulter ses réservations</td><td>C9</td></tr>
+<tr><td>Afficher les services selon des critères</td><td>C3, C4</td></tr>
+<tr><td>Panier</td><td>C6</td></tr>
+<tr><td>Protection XSS, injection SQL et CSRF</td><td>Section 5.1</td></tr>
+<tr><td>Mode production, responsive, hébergement</td><td>Section 5.2</td></tr>
+<tr><td>6 entités minimum avec CRUD (équipe de 3)</td><td>10 entités (section 6)</td></tr></table>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1315 850" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1f2937">
+<defs><marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L9 5L0 10" fill="none" stroke="#1f2937" stroke-width="1.4"/></marker>
+<marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" orient="auto"><path d="M1 1L11 6L1 11Z" fill="#fff" stroke="#1f2937"/></marker></defs>
+<rect width="1315" height="850" fill="#fff"/>
+<polyline points="260,60 365,60" fill="none" stroke="#1f2937" stroke-width="1.3" />
+<text x="265" y="55" font-size="11.5" font-weight="600" >1..1</text>
+<text x="360" y="55" font-size="11.5" font-weight="600" text-anchor="end">0..*</text>
+<text x="312" y="75" font-size="11.5" font-style="italic" fill="#1e3a8a" text-anchor="middle">regroupe</text>
+<polyline points="605,60 710,60" fill="none" stroke="#1f2937" stroke-width="1.3" />
+<text x="610" y="55" font-size="11.5" font-weight="600" >0..*</text>
+<text x="705" y="55" font-size="11.5" font-weight="600" text-anchor="end">1..1</text>
+<text x="657" y="75" font-size="11.5" font-style="italic" fill="#1e3a8a" text-anchor="middle">accueille</text>
+<polyline points="950,60 1055,60" fill="none" stroke="#1f2937" stroke-width="1.3" />
+<path d="M950 60l9 -6l9 6l-9 6Z" fill="#1f2937"/>
+<text x="955" y="50" font-size="11.5" font-weight="600" >1..1</text>
+<text x="1050" y="50" font-size="11.5" font-weight="600" text-anchor="end">1..*</text>
+<text x="1002" y="78" font-size="11.5" font-style="italic" fill="#1e3a8a" text-anchor="middle">est découpé en</text>
+<polyline points="485,257 485,350 710,350" fill="none" stroke="#1f2937" stroke-width="1.3" />
+<path d="M485 257l-6 9l6 9l6 -9Z" fill="#1f2937"/>
+<text x="495" y="275" font-size="11.5" font-weight="600" >1..1</text>
+<text x="705" y="345" font-size="11.5" font-weight="600" text-anchor="end">0..*</text>
+<text x="600" y="365" font-size="11.5" font-style="italic" fill="#1e3a8a" text-anchor="middle">propose</text>
+<polyline points="1175,122 1175,350 950,350" fill="none" stroke="#1f2937" stroke-width="1.3" />
+<text x="1182" y="138" font-size="11.5" font-weight="600" >1..1</text>
+<text x="955" y="345" font-size="11.5" font-weight="600" >0..*</text>
+<text x="1062" y="365" font-size="11.5" font-style="italic" fill="#1e3a8a" text-anchor="middle">concerne</text>
+<polyline points="365,215 140,215 140,290" fill="none" stroke="#1f2937" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<polyline points="830,400 830,450" fill="none" stroke="#1f2937" stroke-width="1.3" />
+<text x="837" y="421" font-size="11.5" font-weight="600" >1..1</text>
+<text x="837" y="445" font-size="11.5" font-weight="600" >0..*</text>
+<text x="822" y="433" font-size="11.5" font-style="italic" fill="#1e3a8a" text-anchor="end">est réservé dans</text>
+<polyline points="260,505 365,505" fill="none" stroke="#1f2937" stroke-width="1.3" />
+<text x="265" y="500" font-size="11.5" font-weight="600" >1..1</text>
+<text x="360" y="500" font-size="11.5" font-weight="600" text-anchor="end">0..*</text>
+<text x="312" y="520" font-size="11.5" font-style="italic" fill="#1e3a8a" text-anchor="middle">passe</text>
+<polyline points="605,505 710,505" fill="none" stroke="#1f2937" stroke-width="1.3" />
+<path d="M605 505l9 -6l9 6l-9 6Z" fill="#1f2937"/>
+<text x="610" y="495" font-size="11.5" font-weight="600" >1..1</text>
+<text x="705" y="495" font-size="11.5" font-weight="600" text-anchor="end">1..*</text>
+<text x="657" y="523" font-size="11.5" font-style="italic" fill="#1e3a8a" text-anchor="middle">contient</text>
+<polyline points="950,505 1055,505" fill="none" stroke="#1f2937" stroke-width="1.3" />
+<path d="M950 505l9 -6l9 6l-9 6Z" fill="#1f2937"/>
+<text x="955" y="495" font-size="11.5" font-weight="600" >1..1</text>
+<text x="1050" y="495" font-size="11.5" font-weight="600" text-anchor="end">0..*</text>
+<text x="1002" y="523" font-size="11.5" font-style="italic" fill="#1e3a8a" text-anchor="middle">génère</text>
+<polyline points="405,590 405,672 140,672 140,690" fill="none" stroke="#1f2937" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<polyline points="485,590 485,690" fill="none" stroke="#1f2937" stroke-width="1.3" />
+<text x="492" y="613" font-size="11.5" font-weight="600" >1..1</text>
+<text x="492" y="685" font-size="11.5" font-weight="600" >0..1</text>
+<text x="492" y="655" font-size="11.5" font-style="italic" fill="#1e3a8a" >reçoit</text>
+<polyline points="580,590 580,636 830,636 830,690" fill="none" stroke="#1f2937" stroke-width="1.3" />
+<text x="587" y="613" font-size="11.5" font-weight="600" >1..1</text>
+<text x="837" y="685" font-size="11.5" font-weight="600" >0..1</text>
+<text x="720" y="630" font-size="11.5" font-style="italic" fill="#1e3a8a" text-anchor="middle">est payée par</text>
+<polyline points="950,740 1055,740" fill="none" stroke="#1f2937" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<rect x="20" y="20" width="240" height="147" fill="#fff" stroke="#1e3a8a" stroke-width="1.4"/>
+<rect x="20" y="20" width="240" height="26" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.4"/><text x="140" y="38" text-anchor="middle" font-weight="700" font-size="14">Category</text><text x="28" y="61" >- id : int</text><text x="28" y="76" >- name : string (unique)</text><text x="28" y="91" >- slug : string (unique)</text><text x="28" y="106" >- description : text [0..1]</text><text x="28" y="121" >- icon : string [0..1]</text><text x="28" y="136" >- createdAt : DateTime</text><polyline points="20,144 260,144" fill="none" stroke="#1f2937" stroke-width="1.3" stroke-opacity=".6"/><text x="28" y="159" >+ __toString() : string</text>
+<rect x="365" y="20" width="240" height="237" fill="#fff" stroke="#1e3a8a" stroke-width="1.4"/>
+<rect x="365" y="20" width="240" height="26" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.4"/><text x="485" y="38" text-anchor="middle" font-weight="700" font-size="14">Event</text><text x="373" y="61" >- id : int</text><text x="373" y="76" >- title : string</text><text x="373" y="91" >- slug : string</text><text x="373" y="106" >- description : text</text><text x="373" y="121" >- images : string [1..8]</text><text x="373" y="136" >- startAt : DateTime</text><text x="373" y="151" >- endAt : DateTime</text><text x="373" y="166" >- status : EventStatus</text><text x="373" y="181" >- createdAt : DateTime</text><polyline points="365,189 605,189" fill="none" stroke="#1f2937" stroke-width="1.3" stroke-opacity=".6"/><text x="373" y="204" >+ isPast() : bool</text><text x="373" y="219" >+ isPublished() : bool</text><text x="373" y="234" >+ getMainImage() : string</text><text x="373" y="249" >+ getMinPrice() : decimal</text>
+<rect x="710" y="20" width="240" height="147" fill="#fff" stroke="#1e3a8a" stroke-width="1.4"/>
+<rect x="710" y="20" width="240" height="26" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.4"/><text x="830" y="38" text-anchor="middle" font-weight="700" font-size="14">Venue (lieu)</text><text x="718" y="61" >- id : int</text><text x="718" y="76" >- name : string</text><text x="718" y="91" >- address : string</text><text x="718" y="106" >- city : string</text><text x="718" y="121" >- capacity : int</text><text x="718" y="136" >- createdAt : DateTime</text><polyline points="710,144 950,144" fill="none" stroke="#1f2937" stroke-width="1.3" stroke-opacity=".6"/><text x="718" y="159" >+ getZonesCapacity() : int</text>
+<rect x="1055" y="20" width="240" height="102" fill="#fff" stroke="#1e3a8a" stroke-width="1.4"/>
+<rect x="1055" y="20" width="240" height="26" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.4"/><text x="1175" y="38" text-anchor="middle" font-weight="700" font-size="14">Zone</text><text x="1063" y="61" >- id : int</text><text x="1063" y="76" >- name : string</text><text x="1063" y="91" >- capacity : int</text><polyline points="1055,99 1295,99" fill="none" stroke="#1f2937" stroke-width="1.3" stroke-opacity=".6"/><text x="1063" y="114" >+ isUsed() : bool</text>
+<rect x="20" y="290" width="240" height="91" fill="#fff" stroke="#1e3a8a" stroke-width="1.4"/>
+<rect x="20" y="290" width="240" height="38" fill="#fef3c7" stroke="#1e3a8a" stroke-width="1.4"/><text x="140" y="304" text-anchor="middle" font-size="11" font-style="italic">«enumeration»</text><text x="140" y="320" text-anchor="middle" font-weight="700" font-size="14">EventStatus</text><text x="28" y="343" >BROUILLON</text><text x="28" y="358" >PUBLIÉ</text><text x="28" y="373" >ANNULÉ</text>
+<rect x="710" y="283" width="240" height="117" fill="#fff" stroke="#1e3a8a" stroke-width="1.4"/>
+<rect x="710" y="283" width="240" height="26" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.4"/><text x="830" y="301" text-anchor="middle" font-weight="700" font-size="14">TicketType</text><text x="718" y="324" >- id : int</text><text x="718" y="339" >- name : string (Standard, VIP…)</text><text x="718" y="354" >- price : decimal(10,2)</text><text x="718" y="369" >- quantity : int</text><polyline points="710,377 950,377" fill="none" stroke="#1f2937" stroke-width="1.3" stroke-opacity=".6"/><text x="718" y="392" >+ getRemaining() : int</text>
+<rect x="20" y="450" width="240" height="207" fill="#fff" stroke="#1e3a8a" stroke-width="1.4"/>
+<rect x="20" y="450" width="240" height="26" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.4"/><text x="140" y="468" text-anchor="middle" font-weight="700" font-size="14">User</text><text x="28" y="491" >- id : int</text><text x="28" y="506" >- email : string (unique)</text><text x="28" y="521" >- password : string (haché)</text><text x="28" y="536" >- roles : array</text><text x="28" y="551" >- firstName : string</text><text x="28" y="566" >- lastName : string</text><text x="28" y="581" >- phone : string [0..1]</text><text x="28" y="596" >- isActive : bool</text><text x="28" y="611" >- createdAt : DateTime</text><polyline points="20,619 260,619" fill="none" stroke="#1f2937" stroke-width="1.3" stroke-opacity=".6"/><text x="28" y="634" >+ isAdmin() : bool</text><text x="28" y="649" >+ getFullName() : string</text>
+<rect x="365" y="450" width="240" height="147" fill="#fff" stroke="#1e3a8a" stroke-width="1.4"/>
+<rect x="365" y="450" width="240" height="26" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.4"/><text x="485" y="468" text-anchor="middle" font-weight="700" font-size="14">Reservation</text><text x="373" y="491" >- id : int</text><text x="373" y="506" >- reference : string (unique)</text><text x="373" y="521" >- status : ReservationStatus</text><text x="373" y="536" >- total : decimal(10,2)</text><text x="373" y="551" >- createdAt : DateTime</text><polyline points="365,559 605,559" fill="none" stroke="#1f2937" stroke-width="1.3" stroke-opacity=".6"/><text x="373" y="574" >+ calculateTotal() : decimal</text><text x="373" y="589" >+ cancel() : void</text>
+<rect x="710" y="450" width="240" height="102" fill="#fff" stroke="#1e3a8a" stroke-width="1.4"/>
+<rect x="710" y="450" width="240" height="26" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.4"/><text x="830" y="468" text-anchor="middle" font-weight="700" font-size="14">ReservationItem</text><text x="718" y="491" >- id : int</text><text x="718" y="506" >- quantity : int</text><text x="718" y="521" >- unitPrice : decimal(10,2)</text><polyline points="710,529 950,529" fill="none" stroke="#1f2937" stroke-width="1.3" stroke-opacity=".6"/><text x="718" y="544" >+ getSubtotal() : decimal</text>
+<rect x="1055" y="450" width="240" height="109" fill="#fff" stroke="#1e3a8a" stroke-width="1.4"/>
+<rect x="1055" y="450" width="240" height="26" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.4"/><text x="1175" y="468" text-anchor="middle" font-weight="700" font-size="14">Ticket</text><text x="1063" y="491" >- id : int</text><text x="1063" y="506" >- serialNumber : string (unique)</text><text x="1063" y="521" >- qrCode : string</text><text x="1063" y="536" >- pdfFile : string</text><text x="1063" y="551" >/ zone : Zone (du type de billet)</text>
+<rect x="20" y="690" width="240" height="91" fill="#fff" stroke="#1e3a8a" stroke-width="1.4"/>
+<rect x="20" y="690" width="240" height="38" fill="#fef3c7" stroke="#1e3a8a" stroke-width="1.4"/><text x="140" y="704" text-anchor="middle" font-size="11" font-style="italic">«enumeration»</text><text x="140" y="720" text-anchor="middle" font-weight="700" font-size="14">ReservationStatus</text><text x="28" y="743" >EN_ATTENTE</text><text x="28" y="758" >CONFIRMÉE</text><text x="28" y="773" >ANNULÉE</text>
+<rect x="365" y="690" width="240" height="109" fill="#fff" stroke="#1e3a8a" stroke-width="1.4"/>
+<rect x="365" y="690" width="240" height="26" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.4"/><text x="485" y="708" text-anchor="middle" font-weight="700" font-size="14">Review (avis)</text><text x="373" y="731" >- id : int</text><text x="373" y="746" >- rating : int (1 à 5)</text><text x="373" y="761" >- comment : text</text><text x="373" y="776" >- isApproved : bool</text><text x="373" y="791" >- createdAt : DateTime</text>
+<rect x="710" y="690" width="240" height="139" fill="#fff" stroke="#1e3a8a" stroke-width="1.4"/>
+<rect x="710" y="690" width="240" height="26" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.4"/><text x="830" y="708" text-anchor="middle" font-weight="700" font-size="14">Payment</text><text x="718" y="731" >- id : int</text><text x="718" y="746" >- stripeSessionId : string</text><text x="718" y="761" >- amount : decimal(10,2)</text><text x="718" y="776" >- currency : string</text><text x="718" y="791" >- status : PaymentStatus</text><text x="718" y="806" >- paidAt : DateTime [0..1]</text><text x="718" y="821" >- createdAt : DateTime</text>
+<rect x="1055" y="690" width="240" height="106" fill="#fff" stroke="#1e3a8a" stroke-width="1.4"/>
+<rect x="1055" y="690" width="240" height="38" fill="#fef3c7" stroke="#1e3a8a" stroke-width="1.4"/><text x="1175" y="704" text-anchor="middle" font-size="11" font-style="italic">«enumeration»</text><text x="1175" y="720" text-anchor="middle" font-weight="700" font-size="14">PaymentStatus</text><text x="1063" y="743" >EN_ATTENTE</text><text x="1063" y="758" >PAYÉ</text><text x="1063" y="773" >ÉCHOUÉ</text><text x="1063" y="788" >REMBOURSÉ</text>
+<rect x="1055" y="582" width="240" height="94" fill="#f9fafb" stroke="#9ca3af"/>
+<text x="1065" y="599" font-weight="700">Légende</text>
+<polyline points="1065,613 1115,613" fill="none" stroke="#1f2937" stroke-width="1.3" />
+<path d="M1065 613l9 -6l9 6l-9 6Z" fill="#1f2937"/>
+<text x="1125" y="617" >composition</text>
+<polyline points="1065,631 1115,631" fill="none" stroke="#1f2937" stroke-width="1.3" />
+<text x="1125" y="635" >association</text>
+<polyline points="1065,649 1115,649" fill="none" stroke="#1f2937" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="1125" y="653" >utilise (énumération)</text>
+<text x="1065" y="669" >/ attribut dérivé (non stocké)</text>
+</svg>

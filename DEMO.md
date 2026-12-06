@@ -54,12 +54,12 @@ Chaque membre présente une partie : le sujet l'exige.
 
 - **Le thème :** une billetterie d'événements. Les visiteurs consultent des événements et réservent des billets ; l'administrateur gère tout depuis un back-office.
 - **Pourquoi Events :** la réservation est au cœur du métier (stock de places, types de billets, statuts), l'upload a une place naturelle (les images de l'événement), et les statistiques ont du sens (chiffre d'affaires, billets vendus).
-- **Les diagrammes** de cas d'utilisation (client et admin) et de classes :
+- **Les diagrammes** (dossier [docs](docs/README.md)) de cas d'utilisation (client et admin) et de classes :
   - **version 2, corrigée par le professeur** : 10 entités hors User (Category, Venue, Zone, Event, TicketType, Reservation, ReservationItem, Ticket, Payment et Review) ;
   - les changements : plusieurs images par événement, des zones dans chaque lieu, `sold` supprimé (calculé à partir des réservations), des statuts en énumérations, l'avis rattaché à la réservation, le paiement Stripe et des tickets avec QR code ;
   - montrez les compositions Venue ◆ Zone, Event ◆ TicketType, Reservation ◆ ReservationItem et ReservationItem ◆ Ticket.
 - **La stack :** Symfony 7.4 LTS, Doctrine, Twig et Bootstrap 5. **Pas d'EasyAdmin**, interdit aux équipes de 3 : tout le back-office est fait à la main.
-- **Git, sur GitHub :** une branche et une Pull Request par étape (PR #1 à #3), et des commits explicites.
+- **Git, sur GitHub :** une branche et une Pull Request par étape (onglet **Pull requests → Closed**), et des commits explicites.
 
 ### 2.2 Inscription sécurisée (1 min 30), en fenêtre privée
 
@@ -258,7 +258,7 @@ Pour des URL lisibles côté client, par exemple `/evenements/12-festival-de-jaz
 C'est l'état actuel du développement : on voit la barre de debug Symfony. Le passage en **mode production** (`APP_ENV=prod`, cache, pages d'erreur personnalisées) et l'hébergement sont prévus aux étapes 10 et 11.
 
 **Comment vous êtes-vous organisés ?**
-Une branche et une Pull Request par fonctionnalité, fusionnées dans `main`. Chacun commite avec son propre compte. Le détail est dans [PLAN.md](PLAN.md).
+Le projet est découpé en trois parties. Ahmed a construit la base et l'administration du contenu (étapes 0 à 4), dont tout le reste dépend. Khaled prend ensuite les réservations et le paiement, Saker le catalogue, les tickets, les avis et les statistiques. Chacun a ses branches et ses Pull Requests. Le détail est dans [REPARTITION.md](REPARTITION.md).
 
 ---
 
