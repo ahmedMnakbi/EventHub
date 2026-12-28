@@ -15,6 +15,11 @@ class UserChecker implements UserCheckerInterface
 {
     public function checkPreAuth(UserInterface $user): void
     {
+    }
+
+    /** After the password check, so that a wrong password never reveals that the account is disabled. */
+    public function checkPostAuth(UserInterface $user, ?TokenInterface $token = null): void
+    {
         if (!$user instanceof User) {
             return;
         }
@@ -22,9 +27,5 @@ class UserChecker implements UserCheckerInterface
         if (!$user->isActive()) {
             throw new CustomUserMessageAccountStatusException('Votre compte a été désactivé. Contactez l\'administrateur.');
         }
-    }
-
-    public function checkPostAuth(UserInterface $user, ?TokenInterface $token = null): void
-    {
     }
 }

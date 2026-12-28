@@ -77,9 +77,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->email;
     }
 
-    public function setEmail(string $email): static
+    public function setEmail(?string $email): static
     {
-        $this->email = mb_strtolower(trim($email));
+        // null = empty field in a form: refused by NotBlank, not by a PHP error.
+        $this->email = $email !== null ? mb_strtolower(trim($email)) : null;
 
         return $this;
     }
@@ -144,9 +145,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->firstName;
     }
 
-    public function setFirstName(string $firstName): static
+    public function setFirstName(?string $firstName): static
     {
-        $this->firstName = trim($firstName);
+        $this->firstName = $firstName !== null ? trim($firstName) : null;
 
         return $this;
     }
@@ -156,9 +157,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->lastName;
     }
 
-    public function setLastName(string $lastName): static
+    public function setLastName(?string $lastName): static
     {
-        $this->lastName = trim($lastName);
+        $this->lastName = $lastName !== null ? trim($lastName) : null;
 
         return $this;
     }
