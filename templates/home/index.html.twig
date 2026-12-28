@@ -9,14 +9,16 @@
                 <h1 class="display-5 fw-bold">Vos événements, vos billets, en quelques clics.</h1>
                 <p class="lead mb-4">Concerts, conférences, festivals, ateliers… Trouvez l'événement qui vous ressemble et réservez vos places en toute sécurité.</p>
                 {% if not app.user %}
-                    <a href="{{ path('app_register') }}" class="btn btn-light btn-lg me-2">Créer un compte</a>
-                    <a href="{{ path('app_login') }}" class="btn btn-outline-light btn-lg">Se connecter</a>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{{ path('app_register') }}" class="btn btn-light btn-lg">Créer un compte</a>
+                        <a href="{{ path('app_login') }}" class="btn btn-outline-light btn-lg">Se connecter</a>
+                    </div>
                 {% else %}
                     <a href="{{ path('app_account') }}" class="btn btn-light btn-lg">Mon compte</a>
                 {% endif %}
             </div>
             <div class="col-lg-4 d-none d-lg-block text-center">
-                <i class="bi bi-ticket-perforated" style="font-size: 9rem; opacity: .85"></i>
+                <i class="bi bi-ticket-perforated hero-icon"></i>
             </div>
         </div>
     </section>

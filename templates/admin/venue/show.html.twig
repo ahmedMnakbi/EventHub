@@ -46,8 +46,8 @@
                 <div class="small text-muted mb-1">
                     {{ used|number_format(0, ',', ' ') }} / {{ venue.capacity|number_format(0, ',', ' ') }} places réparties en zones
                 </div>
-                <div class="progress mb-3" role="progressbar" aria-label="Places réparties" aria-valuenow="{{ used }}" aria-valuemin="0" aria-valuemax="{{ venue.capacity }}" style="height: 6px">
-                    <div class="progress-bar" style="width: {{ venue.capacity > 0 ? (used * 100 / venue.capacity)|round : 0 }}%"></div>
+                <div class="progress progress-thin mb-3" role="progressbar" aria-label="Places réparties" aria-valuenow="{{ used }}" aria-valuemin="0" aria-valuemax="{{ venue.capacity }}">
+                    <div class="progress-bar" data-controller="progress" data-progress-percent-value="{{ venue.capacity > 0 ? (used * 100 / venue.capacity)|round : 0 }}"></div>
                 </div>
 
                 {% if venue.zones is empty %}

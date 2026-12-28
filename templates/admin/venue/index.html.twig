@@ -30,7 +30,7 @@
                         <th>{{ knp_pagination_sortable(venues, 'Nom', 'v.name') }}</th>
                         <th class="d-none d-md-table-cell">Adresse</th>
                         <th>{{ knp_pagination_sortable(venues, 'Ville', 'v.city') }}</th>
-                        <th class="text-end">{{ knp_pagination_sortable(venues, 'Capacité', 'v.capacity') }}</th>
+                        <th class="text-end d-none d-sm-table-cell">{{ knp_pagination_sortable(venues, 'Capacité', 'v.capacity') }}</th>
                         <th class="text-end">Actions</th>
                     </tr>
                 </thead>
@@ -40,7 +40,7 @@
                             <td><a href="{{ path('admin_venue_show', {id: venue.id}) }}" class="fw-semibold text-decoration-none">{{ venue.name }}</a></td>
                             <td class="d-none d-md-table-cell text-muted">{{ venue.address }}</td>
                             <td>{{ venue.city }}</td>
-                            <td class="text-end">{{ venue.capacity|number_format(0, ',', ' ') }}</td>
+                            <td class="text-end d-none d-sm-table-cell">{{ venue.capacity|number_format(0, ',', ' ') }}</td>
                             <td class="text-end text-nowrap">
                                 <a href="{{ path('admin_venue_show', {id: venue.id}) }}" class="btn btn-sm btn-outline-secondary" title="Détails et zones"><i class="bi bi-eye"></i></a>
                                 <a href="{{ path('admin_venue_edit', {id: venue.id}) }}" class="btn btn-sm btn-outline-primary" title="Modifier"><i class="bi bi-pencil"></i></a>

@@ -67,8 +67,8 @@
                             <div class="small text-muted mb-1">
                                 <i class="bi bi-grid-3x3-gap"></i> {{ zone.name }} : {{ allocated|number_format(0, ',', ' ') }} / {{ zone.capacity|number_format(0, ',', ' ') }} places mises en vente
                             </div>
-                            <div class="progress" role="progressbar" aria-label="Zone {{ zone.name }}" aria-valuenow="{{ allocated }}" aria-valuemin="0" aria-valuemax="{{ zone.capacity }}" style="height: 6px">
-                                <div class="progress-bar" style="width: {{ zone.capacity > 0 ? (allocated * 100 / zone.capacity)|round : 0 }}%"></div>
+                            <div class="progress progress-thin" role="progressbar" aria-label="Zone {{ zone.name }}" aria-valuenow="{{ allocated }}" aria-valuemin="0" aria-valuemax="{{ zone.capacity }}">
+                                <div class="progress-bar" data-controller="progress" data-progress-percent-value="{{ zone.capacity > 0 ? (allocated * 100 / zone.capacity)|round : 0 }}"></div>
                             </div>
                         </div>
                     {% endfor %}
