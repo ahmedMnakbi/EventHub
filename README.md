@@ -11,6 +11,7 @@ Les visiteurs consultent des événements (concerts, conférences, festivals…)
 | [REPARTITION.md](REPARTITION.md) | Découpage du projet entre les trois membres |
 | [TACHES.md](TACHES.md) | Tâches de chaque membre, à cocher |
 | [docs/](docs/README.md) | Cahier des charges, cas d'utilisation et diagramme de classes (PDF) |
+| [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md) | Mise en ligne, mise à jour et retour en arrière |
 
 ## Avancement
 
