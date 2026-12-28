@@ -1,0 +1,28 @@
+# Réglages propres à la mise en ligne, sans effet en développement (voir docs/DEPLOIEMENT.md).
+#
+# Rien à ajouter pour les cookies : la session et « se souvenir de moi » utilisent secure: auto,
+# donc l'attribut Secure est posé dès que Symfony sait que la requête est en HTTPS.
+# Derrière le proxy de l'hébergeur, il le sait grâce aux variables SYMFONY_TRUSTED_PROXIES et
+# SYMFONY_TRUSTED_HEADERS de .env.local. Sans elles, aucun proxy n'est cru.
+when@prod:
+    nelmio_security:
+        # Redirige HTTP vers HTTPS et envoie l'en-tête HSTS (le navigateur n'utilise plus que HTTPS).
+        forced_ssl:
+            hsts_max_age: 2592000 # 30 jours
+            # Tous les hôtes sauf le PC local, pour pouvoir y tester le mode prod sans certificat.
+            hosts: ['^(?!(localhost|127\.0\.0\.1)$)']
+
+    monolog:
+        handlers:
+            # Remplace la sortie stderr de monolog.yaml par un fichier lisible en SSH :
+            # var/log/prod-AAAA-MM-JJ.log, conservé 14 jours.
+            nested:
+                type: rotating_file
+                path: '%kernel.logs_dir%/%kernel.environment%.log'
+                max_files: 14
+                formatter: monolog.formatter.line
+            # Les avertissements d'obsolescence servent au développement : en ligne, ils rempliraient
+            # les logs du serveur à chaque page et à chaque commande.
+            deprecation:
+                type: 'null'
+                formatter: ~ # annule le format JSON de monolog.yaml

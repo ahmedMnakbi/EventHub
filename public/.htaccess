@@ -1,0 +1,30 @@
+# Contrôleur frontal de Symfony pour Apache.
+# Mêmes règles que le paquet symfony/apache-pack, ajoutées à la main pour éviter une dépendance.
+
+DirectoryIndex index.php
+
+# Sans cela, Apache pourrait servir un fichier au nom proche au lieu de la route demandée.
+<IfModule mod_negotiation.c>
+    Options -MultiViews
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Retient le préfixe de l'URL, si le site est installé dans un sous-dossier.
+    RewriteCond %{REQUEST_URI}::$0 ^(/.+)/(.*)::\2$
+    RewriteRule .* - [E=BASE:%1]
+
+    # Transmet l'en-tête Authorization à PHP, qu'Apache retire en mode CGI ou FastCGI.
+    RewriteCond %{HTTP:Authorization} .+
+    RewriteRule ^ - [E=HTTP_AUTHORIZATION:%0]
+
+    # /index.php/connexion redirige vers /connexion : une page n'a qu'une seule adresse.
+    # La condition évite une boucle avec la réécriture interne ci-dessous.
+    RewriteCond %{ENV:REDIRECT_STATUS} =""
+    RewriteRule ^index\.php(?:/(.*)|$) %{ENV:BASE}/$1 [R=301,L]
+
+    # Un fichier qui existe (CSS, JS, image) est servi directement, le reste passe par Symfony.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ %{ENV:BASE}/index.php [L]
+</IfModule>
