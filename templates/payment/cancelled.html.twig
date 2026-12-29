@@ -1,0 +1,12 @@
+{% extends 'account/_layout.html.twig' %}
+
+{% block title %}Paiement annulé{% endblock %}
+
+{% block account_content %}
+    <div class="text-center py-3">
+        <i class="bi bi-credit-card fs-1 text-muted"></i>
+        <h1 class="h4 mt-3">Paiement annulé</h1>
+        <p>Rien n'a été débité. Vous pouvez reprendre le paiement depuis votre réservation.</p>
+        <a href="{{ path('app_reservation_show', {reference: reservation.reference}) }}" class="btn btn-primary">Voir ma réservation</a>
+    </div>
+{% endblock %}

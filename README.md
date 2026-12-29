@@ -185,6 +185,29 @@ php bin/console doctrine:database:create --env=test --if-not-exists
 php vendor/bin/phpunit
 ```
 
+### Paiement Stripe (mode test)
+
+Sans clés, le site fonctionne, mais le bouton « Payer » affiche que le paiement n'est pas disponible.
+
+1. Dans le tableau de bord Stripe, en **environnement de test**, copier la clé secrète (`sk_test_…`).
+2. Installer [Stripe CLI](https://docs.stripe.com/stripe-cli), puis lancer `stripe login`.
+3. Transmettre les événements de Stripe au site local, dans un terminal à laisser ouvert :
+
+   ```powershell
+   stripe listen --events checkout.session.completed,checkout.session.expired --forward-to 127.0.0.1:8000/paiement/webhook
+   ```
+
+   La commande affiche le secret du webhook (`whsec_…`).
+4. Écrire les deux valeurs dans `.env.local`, **jamais dans `.env` ni dans git** :
+
+   ```dotenv
+   STRIPE_SECRET_KEY=sk_test_...
+   STRIPE_WEBHOOK_SECRET=whsec_...
+   ```
+5. Payer avec la carte de test `4242 4242 4242 4242`, une date future et un code quelconque.
+
+Seul le webhook signé confirme une réservation, pas la page de retour. Une réservation non payée libère ses places au bout de 100 minutes ; `php bin/console app:cancel-unpaid-reservations` met aussi à jour son statut. Annuler une réservation payée la rembourse. Les montants en dinars sont débités tels quels en euros de test (`STRIPE_CURRENCY`), et une clé de production est refusée.
+
 ### Règles imposées par la CSP
 
 L'en-tête `Content-Security-Policy` (voir `config/packages/nelmio_security.yaml`) bloque le code écrit directement dans le HTML. En pratique :

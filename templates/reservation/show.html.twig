@@ -9,15 +9,30 @@
         <h1 class="h4 mb-0">{{ event.title }}</h1>
         <span class="badge text-bg-{{ reservation.status.color }}">{{ reservation.status.label }}</span>
     </div>
-    {% if reservation.status.value == 'pending' %}
-        {# Étape 6b : remplacer par le bouton de paiement Stripe #}
-        <div class="alert alert-warning"><i class="bi bi-hourglass-split"></i> Vos places sont réservées, en attente de paiement.</div>
+    {% if reservation.expired %}
+        <div class="alert alert-secondary"><i class="bi bi-hourglass-bottom"></i> Le délai de paiement est dépassé : vos places ont été remises en vente.</div>
+    {% elseif reservation.payable or (payment and reservation.status.value == 'pending') %}
+        <div class="alert alert-warning">
+            <p><i class="bi bi-hourglass-split"></i> Vos places sont réservées. Payez avant {{ reservation.paymentDeadline|date('H:i') }} pour les garder.</p>
+            {# data-turbo="false" : la réponse redirige vers le site de Stripe #}
+            <form method="post" action="{{ path('app_payment_start', {reference: reservation.reference}) }}" data-turbo="false">
+                <input type="hidden" name="_token" value="{{ csrf_token('pay-reservation-' ~ reservation.reference) }}">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-credit-card"></i> Payer {{ reservation.total|number_format(2, ',', ' ') }} DT</button>
+            </form>
+            <p class="small mb-0 mt-2">Paiement de démonstration sur Stripe : aucun argent réel, 1 DT y est affiché comme 1 {{ stripe_currency|upper }}.</p>
+        </div>
+    {% elseif reservation.status.value == 'pending' %}
+        <div class="alert alert-secondary"><i class="bi bi-hourglass-bottom"></i> Cette réservation ne peut plus être payée.</div>
     {% endif %}
     <dl class="row">
         <dt class="col-sm-4">Référence</dt><dd class="col-sm-8">{{ reservation.reference }}</dd>
         <dt class="col-sm-4">Réservée le</dt><dd class="col-sm-8">{{ reservation.createdAt|date('d/m/Y à H:i') }}</dd>
         <dt class="col-sm-4">Date</dt><dd class="col-sm-8">{{ event.startAt|date('d/m/Y à H:i') }}</dd>
         <dt class="col-sm-4">Lieu</dt><dd class="col-sm-8">{{ event.venue.name }}, {{ event.venue.address }} ({{ event.venue.city }})</dd>
+        {% if payment %}
+            <dt class="col-sm-4">Paiement</dt>
+            <dd class="col-sm-8"><span class="badge text-bg-{{ payment.status.color }}">{{ payment.status.label }}</span>{% if payment.paidAt %} le {{ payment.paidAt|date('d/m/Y à H:i') }}{% endif %}</dd>
+        {% endif %}
     </dl>
     <ul class="list-group list-group-flush mb-3">
         {% for item in reservation.items %}
@@ -32,7 +47,7 @@
     </ul>
     {% if reservation.cancellable %}
         <form method="post" action="{{ path('app_reservation_cancel', {reference: reservation.reference}) }}"
-              data-controller="confirm" data-action="submit->confirm#ask" data-confirm-message-value="Annuler cette réservation ? Vos places seront remises en vente.">
+              data-controller="confirm" data-action="submit->confirm#ask" data-confirm-message-value="Annuler cette réservation ? Vos places seront remises en vente{{ payment and payment.status.value == 'paid' ? ' et votre paiement remboursé' }}.">
             <input type="hidden" name="_token" value="{{ csrf_token('cancel-reservation-' ~ reservation.reference) }}">
             <button type="submit" class="btn btn-outline-danger"><i class="bi bi-x-circle"></i> Annuler la réservation</button>
         </form>

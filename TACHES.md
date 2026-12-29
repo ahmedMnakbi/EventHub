@@ -67,11 +67,11 @@ Cochez vos tâches (`[x]`) dans la même Pull Request que le code.
 
 - [ ] Valider la devise de test avec le professeur (Stripe ne gère pas le dinar)
 - [ ] Compte Stripe en mode test, clés dans `.env.local` (**jamais dans git**)
-- [ ] Énumération `PaymentStatus`, entité `Payment`, migration
-- [ ] Redirection vers Stripe Checkout, avec le montant calculé côté serveur (autoriser `https://checkout.stripe.com` dans `form-action` de la CSP, et mettre `data-turbo="false"` sur le formulaire)
-- [ ] Webhook avec **vérification de la signature** : c'est lui qui confirme la réservation
-- [ ] Pages de retour « paiement réussi » et « paiement annulé »
-- [ ] Choisir que faire d'une réservation jamais payée (annulation après un délai, sinon ses places restent bloquées)
+- [x] Énumération `PaymentStatus`, entité `Payment`, migration
+- [x] Redirection vers Stripe Checkout, avec le montant calculé côté serveur (autoriser `https://checkout.stripe.com` dans `form-action` de la CSP, et mettre `data-turbo="false"` sur le formulaire)
+- [x] Webhook avec **vérification de la signature** : c'est lui qui confirme la réservation
+- [x] Pages de retour « paiement réussi » et « paiement annulé »
+- [x] Choisir que faire d'une réservation jamais payée (annulation après un délai, sinon ses places restent bloquées)
 
 **Terminé quand :** la carte de test confirme la réservation, et un faux appel au webhook est refusé.
 

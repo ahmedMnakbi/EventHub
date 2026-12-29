@@ -37,6 +37,6 @@ nelmio_security:
             connect-src: ['self']
             object-src: ['none']
             base-uri: ['self']
-            # Step 6b (Stripe) adds https://checkout.stripe.com here: browsers also check redirects after a form.
-            form-action: ['self']
+            # Stripe: browsers also check the redirect that follows the payment form.
+            form-action: ['self', 'https://checkout.stripe.com']
             frame-ancestors: ['none']
