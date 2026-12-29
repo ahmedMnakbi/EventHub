@@ -31,7 +31,7 @@
         <dt class="col-sm-4">Lieu</dt><dd class="col-sm-8">{{ event.venue.name }}, {{ event.venue.address }} ({{ event.venue.city }})</dd>
         {% if payment %}
             <dt class="col-sm-4">Paiement</dt>
-            <dd class="col-sm-8"><span class="badge text-bg-{{ payment.status.color }}">{{ payment.status.label }}</span>{% if payment.paidAt %} le {{ payment.paidAt|date('d/m/Y à H:i') }}{% endif %}</dd>
+            <dd class="col-sm-8"><span class="badge text-bg-{{ payment.status.color }}">{{ payment.status.label }}</span>{% if payment.paidAt %} {{ payment.status.value == 'paid' ? 'le' : '(payé le' }} {{ payment.paidAt|date('d/m/Y à H:i') }}{{ payment.status.value == 'paid' ? '' : ')' }}{% endif %}</dd>
         {% endif %}
     </dl>
     <ul class="list-group list-group-flush mb-3">

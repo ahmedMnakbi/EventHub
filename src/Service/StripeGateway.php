@@ -35,10 +35,10 @@ class StripeGateway implements PaymentGateway
             ],
         ])->toArray();
 
-        return $this->call(fn (StripeClient $stripe) => $this->toSession($stripe->checkout->sessions->create([
+        $parameters = [
             'mode' => 'payment',
             // Cards only: the other methods can take days to confirm.
-            'payment_method_types' => ['card'],
+            'allowed_payment_method_types' => ['card'],
             'line_items' => array_values($lines),
             'client_reference_id' => $reservation->getReference(),
             'customer_email' => $reservation->getUser()->getEmail(),
@@ -46,7 +46,12 @@ class StripeGateway implements PaymentGateway
             'success_url' => $successUrl,
             'cancel_url' => $cancelUrl,
             'expires_at' => $reservation->getPaymentPageEnd()->getTimestamp(),
-        ], ['idempotency_key' => 'checkout-'.$reservation->getReference()])));
+        ];
+        // The same request sent twice gives the same page. Stripe refuses a key reused with other
+        // parameters (event renamed after a failed attempt, for example), so they are part of the key.
+        $key = 'checkout-'.$reservation->getReference().'-'.hash('sha256', json_encode($parameters, \JSON_THROW_ON_ERROR));
+
+        return $this->call(fn (StripeClient $stripe) => $this->toSession($stripe->checkout->sessions->create($parameters, ['idempotency_key' => $key])));
     }
 
     public function getSession(string $sessionId): CheckoutSession
