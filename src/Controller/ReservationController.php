@@ -5,7 +5,9 @@ namespace App\Controller;
 use App\Controller\Admin\SafePaginationTrait;
 use App\Entity\Reservation;
 use App\Entity\User;
+use App\Exception\PaymentException;
 use App\Exception\ReservationException;
+use App\Repository\PaymentRepository;
 use App\Repository\ReservationRepository;
 use App\Security\ReservationVoter;
 use App\Service\ReservationService;
@@ -36,9 +38,12 @@ class ReservationController extends AbstractController
 
     #[Route('/{reference:reservation}', name: 'app_reservation_show', methods: ['GET'])]
     #[IsGranted(ReservationVoter::ACCESS, 'reservation')]
-    public function show(Reservation $reservation): Response
+    public function show(Reservation $reservation, PaymentRepository $paymentRepository): Response
     {
-        return $this->render('reservation/show.html.twig', ['reservation' => $reservation]);
+        return $this->render('reservation/show.html.twig', [
+            'reservation' => $reservation,
+            'payment' => $paymentRepository->findOneBy(['reservation' => $reservation]),
+        ]);
     }
 
     #[Route('/{reference:reservation}/annuler', name: 'app_reservation_cancel', methods: ['POST'])]
@@ -51,7 +56,7 @@ class ReservationController extends AbstractController
             try {
                 $reservationService->cancel($reservation);
                 $this->addFlash('success', 'Votre réservation est annulée.');
-            } catch (ReservationException $e) {
+            } catch (ReservationException|PaymentException $e) {
                 $this->addFlash('danger', $e->getMessage());
             }
         }

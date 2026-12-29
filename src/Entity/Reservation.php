@@ -18,6 +18,15 @@ class Reservation
     /** Limit per reservation, so that one client cannot block a whole event. */
     public const MAX_PLACES = 10;
 
+    /** Time given to the client to go to the payment page. */
+    public const PAYMENT_MINUTES = 60;
+
+    /** The payment page closes after this time. Stripe wants it open for at least 30 minutes. */
+    private const PAYMENT_PAGE_MINUTES = 95;
+
+    /** An unpaid reservation holds its places a little longer than the page, then they are on sale again. */
+    private const HOLD_MINUTES = 100;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -115,6 +124,34 @@ class Reservation
     public function isCancellable(): bool
     {
         return !$this->isCancelled() && $this->getEvent()?->getStartAt() > new \DateTimeImmutable();
+    }
+
+    public function getPaymentDeadline(): \DateTimeImmutable
+    {
+        return $this->createdAt->modify('+'.self::PAYMENT_MINUTES.' minutes');
+    }
+
+    public function getPaymentPageEnd(): \DateTimeImmutable
+    {
+        return $this->createdAt->modify('+'.self::PAYMENT_PAGE_MINUTES.' minutes');
+    }
+
+    /** Pending reservations created before this date no longer hold their places. */
+    public static function getExpiryLimit(): \DateTimeImmutable
+    {
+        return new \DateTimeImmutable('-'.self::HOLD_MINUTES.' minutes');
+    }
+
+    public function isExpired(): bool
+    {
+        return $this->status === ReservationStatus::Pending && $this->createdAt <= self::getExpiryLimit();
+    }
+
+    public function isPayable(): bool
+    {
+        return $this->status === ReservationStatus::Pending
+            && $this->getPaymentDeadline() > new \DateTimeImmutable()
+            && $this->getEvent()?->isBookable();
     }
 
     public function getTotal(): string

@@ -7,6 +7,7 @@ use App\Entity\Reservation;
 use App\Entity\User;
 use App\Enum\ReservationStatus;
 use App\Exception\CartException;
+use App\Exception\PaymentException;
 use App\Exception\ReservationException;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
@@ -17,6 +18,7 @@ class ReservationService
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly Cart $cart,
+        private readonly PaymentService $paymentService,
     ) {
     }
 
@@ -57,20 +59,31 @@ class ReservationService
     }
 
     /**
-     * Cancels a reservation. Its places are on sale again at once, since sold places are calculated.
+     * Cancels a reservation, and refunds it if it was paid. Its places are on sale again at once,
+     * since sold places are calculated.
      *
      * @throws ReservationException when it is too late
+     * @throws PaymentException     when the payment cannot be refunded or stopped (nothing is cancelled)
      */
     public function cancel(Reservation $reservation): void
     {
-        if (!$reservation->isCancellable()) {
-            throw new ReservationException($reservation->isCancelled()
-                ? 'Cette réservation est déjà annulée.'
-                : 'L\'événement a commencé : la réservation ne peut plus être annulée.');
-        }
+        $this->entityManager->beginTransaction();
+        try {
+            $this->entityManager->refresh($reservation, LockMode::PESSIMISTIC_WRITE);
+            if (!$reservation->isCancellable()) {
+                throw new ReservationException($reservation->isCancelled()
+                    ? 'Cette réservation est déjà annulée.'
+                    : 'L\'événement a commencé : la réservation ne peut plus être annulée.');
+            }
+            $this->paymentService->release($reservation);
+            $reservation->setStatus(ReservationStatus::Cancelled);
+            $this->entityManager->flush();
+            $this->entityManager->commit();
+        } catch (\Throwable $e) {
+            $this->entityManager->rollback();
 
-        $reservation->setStatus(ReservationStatus::Cancelled);
-        $this->entityManager->flush();
+            throw $e;
+        }
     }
 
     /** Checks everything again on current data: the cart may be hours old. */

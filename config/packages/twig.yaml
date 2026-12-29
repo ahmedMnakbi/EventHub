@@ -6,6 +6,7 @@ twig:
         event_upload_path: '%app.event_upload_path%'
         # Number of places in the menu: cart.count
         cart: '@App\Service\Cart'
+        stripe_currency: '%env(STRIPE_CURRENCY)%'
 
 when@test:
     twig:

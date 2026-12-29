@@ -3,10 +3,12 @@
 namespace App\Repository;
 
 use App\Entity\Event;
+use App\Entity\Reservation;
 use App\Entity\ReservationItem;
 use App\Entity\TicketType;
 use App\Enum\ReservationStatus;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -15,6 +17,9 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class TicketTypeRepository extends ServiceEntityRepository
 {
+    /** Which reservations (r) hold their places. */
+    private const HOLDS_PLACES = 'r.status = :confirmed OR (r.status = :pending AND r.createdAt > :limit)';
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, TicketType::class);
@@ -44,13 +49,13 @@ class TicketTypeRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    /** Places still on sale: quantity − tickets of the reservations that are not cancelled. */
+    /** Places still on sale: quantity − places held by the reservations. */
     public function getRemaining(TicketType $type): int
     {
         return max(0, (int) $type->getQuantity() - $this->getSold($type));
     }
 
-    /** Tickets of the reservations that are not cancelled. */
+    /** Places held by the reservations: neither cancelled, nor left unpaid for too long. */
     public function getSold(TicketType $type): int
     {
         return (int) $this->getEntityManager()->createQueryBuilder()
@@ -58,9 +63,11 @@ class TicketTypeRepository extends ServiceEntityRepository
             ->from(ReservationItem::class, 'i')
             ->innerJoin('i.reservation', 'r')
             ->where('i.ticketType = :type')
-            ->andWhere('r.status != :cancelled')
+            ->andWhere(self::HOLDS_PLACES)
             ->setParameter('type', $type)
-            ->setParameter('cancelled', ReservationStatus::Cancelled)
+            ->setParameter('confirmed', ReservationStatus::Confirmed)
+            ->setParameter('pending', ReservationStatus::Pending)
+            ->setParameter('limit', Reservation::getExpiryLimit(), Types::DATETIME_IMMUTABLE)
             ->getQuery()
             ->getSingleScalarResult();
     }
@@ -78,10 +85,12 @@ class TicketTypeRepository extends ServiceEntityRepository
             ->innerJoin('i.reservation', 'r')
             ->innerJoin('i.ticketType', 't')
             ->where('t.event = :event')
-            ->andWhere('r.status != :cancelled')
+            ->andWhere(self::HOLDS_PLACES)
             ->groupBy('i.ticketType')
             ->setParameter('event', $event)
-            ->setParameter('cancelled', ReservationStatus::Cancelled)
+            ->setParameter('confirmed', ReservationStatus::Confirmed)
+            ->setParameter('pending', ReservationStatus::Pending)
+            ->setParameter('limit', Reservation::getExpiryLimit(), Types::DATETIME_IMMUTABLE)
             ->getQuery()
             ->getArrayResult();
         $sold = array_column($rows, 'sold', 'typeId');
