@@ -6,7 +6,7 @@
 {% block page_title %}{{ is_new ? 'Nouvelle zone' : 'Modifier la zone « ' ~ zone.name ~ ' »' }}{% endblock %}
 
 {% block admin_content %}
-    <div class="card p-3 p-md-4" style="max-width: 720px">
+    <div class="card form-card p-3 p-md-4">
         <p class="text-muted">
             <i class="bi bi-geo-alt"></i> {{ venue.name }} ({{ venue.city }}) ·
             {{ venue.zonesCapacity|number_format(0, ',', ' ') }} / {{ venue.capacity|number_format(0, ',', ' ') }} places déjà réparties

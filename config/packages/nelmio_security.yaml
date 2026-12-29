@@ -18,3 +18,25 @@ nelmio_security:
         policies:
             - 'no-referrer'
             - 'strict-origin-when-cross-origin'
+
+    # Content-Security-Policy: the browser only runs what our own site serves (second barrier against XSS).
+    # No 'unsafe-inline': an injected <script> or onclick="" is blocked, and style="" attributes are too.
+    csp:
+        enabled: true
+        hash:
+            algorithm: sha256
+        enforce:
+            level1_fallback: false
+            default-src: ['self']
+            # The inline importmap scripts are allowed by a nonce (see templates/base.html.twig).
+            script-src: ['self']
+            style-src: ['self']
+            # data: is needed by the Bootstrap icons embedded in its CSS and by the favicon.
+            img-src: ['self', 'data:']
+            font-src: ['self']
+            connect-src: ['self']
+            object-src: ['none']
+            base-uri: ['self']
+            # Step 6b (Stripe) adds https://checkout.stripe.com here: browsers also check redirects after a form.
+            form-action: ['self']
+            frame-ancestors: ['none']

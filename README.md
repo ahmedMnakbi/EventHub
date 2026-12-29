@@ -172,7 +172,28 @@ On ne commite jamais directement sur `main`.
 | `php bin/console make:migration` | Générer une migration après une modification d'entité |
 | `php bin/console doctrine:schema:validate` | Vérifier que la base correspond aux entités |
 | `php bin/console lint:twig templates` | Vérifier la syntaxe des templates |
+| `php vendor/bin/phpunit` | Lancer les tests de sécurité (voir ci-dessous) |
 | `symfony server:log` | Voir les logs du serveur en direct |
+
+### Tests de sécurité
+
+Les tests de `tests/Security/` vérifient les accès (visiteur, client, administrateur), les jetons CSRF, les comptes désactivés et les en-têtes HTTP. Ils utilisent une base séparée, `eventhub_test`, vidée à chaque test : votre base `eventhub` n'est jamais touchée.
+
+```powershell
+php bin/console doctrine:database:create --env=test --if-not-exists
+php vendor/bin/phpunit
+```
+
+### Règles imposées par la CSP
+
+L'en-tête `Content-Security-Policy` (voir `config/packages/nelmio_security.yaml`) bloque le code écrit directement dans le HTML. En pratique :
+
+- pas de `<script>` dans un template, ni de `onclick="…"` : écrire un contrôleur Stimulus dans `assets/controllers/` ;
+- pas de `style="…"` : ajouter une classe dans `assets/styles/app.css` ;
+- pas d'`import '….css'` dans un fichier JavaScript : ajouter une balise `<link>` dans `templates/base.html.twig` ;
+- un site externe (Stripe par exemple) doit être ajouté à la bonne directive.
+
+En cas de blocage, la console du navigateur (F12) indique la directive en cause.
 
 ---
 

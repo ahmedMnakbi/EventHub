@@ -3,6 +3,7 @@
 namespace App\Command;
 
 use App\Entity\User;
+use App\Form\PasswordConstraints;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -56,8 +57,10 @@ class CreateAdminCommand extends Command
             ->setRoles([User::ROLE_ADMIN]);
 
         $plain = (string) $io->askHidden('Mot de passe (8 caractères minimum)', function (?string $value) {
-            if (null === $value || mb_strlen($value) < 8) {
-                throw new \RuntimeException('Le mot de passe doit contenir au moins 8 caractères.');
+            // Same rules as the registration form.
+            $errors = $this->validator->validate($value, PasswordConstraints::all());
+            if (\count($errors) > 0) {
+                throw new \RuntimeException((string) $errors[0]->getMessage());
             }
 
             return $value;

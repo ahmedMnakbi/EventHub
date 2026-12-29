@@ -27,7 +27,8 @@ trait SafePaginationTrait
         try {
             return $paginator->paginate(
                 $query,
-                max(1, $request->query->getInt('page', 1)),
+                // Upper bound: a huge page number would overflow the SQL offset (error 500).
+                min(max(1, $request->query->getInt('page', 1)), intdiv(\PHP_INT_MAX, $perPage)),
                 $perPage,
                 ['sortFieldAllowList' => $sortableFields],
             );

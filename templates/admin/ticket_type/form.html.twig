@@ -6,7 +6,7 @@
 {% block page_title %}{{ is_new ? 'Nouveau type de billet' : 'Modifier le billet « ' ~ ticket_type.name ~ ' »' }}{% endblock %}
 
 {% block admin_content %}
-    <div class="card p-3 p-md-4" style="max-width: 720px">
+    <div class="card form-card p-3 p-md-4">
         <p class="text-muted">
             <i class="bi bi-calendar-event"></i> {{ event.title }} · {{ event.venue.name }}
             <br><i class="bi bi-grid-3x3-gap"></i> Zones :

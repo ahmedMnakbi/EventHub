@@ -31,7 +31,11 @@ main { flex: 1 0 auto; }
     border-radius: 1rem;
 }
 
+.hero-icon { font-size: 9rem; opacity: .85; }
+.text-accent { color: var(--eh-accent); }
+
 .auth-card { max-width: 480px; }
+.auth-card-wide { max-width: 600px; }
 .card { border: 0; box-shadow: 0 2px 12px rgba(40, 20, 90, .07); }
 
 /* ---------- Admin ---------- */
@@ -53,6 +57,16 @@ main { flex: 1 0 auto; }
 @media (max-width: 991.98px) {
     .admin-sidebar { width: 100%; min-height: auto; }
 }
+
+/* Lets wide tables scroll inside the content instead of stretching the page */
+.admin-content { min-width: 0; }
+.admin-content thead { white-space: nowrap; }
+
+.form-card { max-width: 720px; }
+.form-card-wide { max-width: 900px; }
+.progress-thin { height: 6px; }
+.col-icon { width: 50px; }
+.col-thumb { width: 64px; }
 
 /* Event poster thumbnails (admin lists) */
 .event-thumb {

@@ -32,9 +32,9 @@ Cochez vos tâches (`[x]`) dans la même Pull Request que le code.
 
 ### Étape 10 : durcissement (`feature/securite`)
 
-- [ ] Politique CSP avec NelmioSecurityBundle
-- [ ] Menu du back-office repliable sur mobile, test responsive de toutes les pages
-- [ ] `composer audit` sans alerte, relecture des accès et des jetons CSRF
+- [x] Politique CSP avec NelmioSecurityBundle
+- [x] Menu du back-office repliable sur mobile, test responsive de toutes les pages
+- [x] `composer audit` sans alerte, relecture des accès et des jetons CSRF
 
 ### Étape 11 : production (`feature/production`)
 
@@ -67,7 +67,7 @@ Cochez vos tâches (`[x]`) dans la même Pull Request que le code.
 - [ ] Valider la devise de test avec le professeur (Stripe ne gère pas le dinar)
 - [ ] Compte Stripe en mode test, clés dans `.env.local` (**jamais dans git**)
 - [ ] Énumération `PaymentStatus`, entité `Payment`, migration
-- [ ] Redirection vers Stripe Checkout, avec le montant calculé côté serveur
+- [ ] Redirection vers Stripe Checkout, avec le montant calculé côté serveur (autoriser `https://checkout.stripe.com` dans `form-action` de la CSP, et mettre `data-turbo="false"` sur le formulaire)
 - [ ] Webhook avec **vérification de la signature** : c'est lui qui confirme la réservation
 - [ ] Pages de retour « paiement réussi » et « paiement annulé »
 - [ ] Choisir que faire d'une réservation jamais payée (annulation après un délai, sinon ses places restent bloquées)
@@ -153,5 +153,7 @@ Tant que la partie de Khaled n'est pas fusionnée, Saker affiche la quantité to
 - [ ] `php bin/console doctrine:schema:validate`
 - [ ] Formulaires et actions protégés par un jeton CSRF, aucune modification en GET
 - [ ] Aucun `|raw` sur une saisie, aucune requête SQL concaténée
+- [ ] Aucun `style=""` ni script dans les templates (bloqués par la CSP, voir le README)
+- [ ] `php vendor/bin/phpunit` passe
 - [ ] Page testée sur mobile (F12)
 - [ ] Je peux expliquer chaque ligne de mon code

@@ -19,27 +19,35 @@
         {route: null, icon: 'bi-bar-chart', label: 'Statistiques', step: 9},
     ] %}
 
+    {# Sous 992px (lg), le menu est replié et s'ouvre avec le bouton ; au-dessus, il est toujours visible. #}
     <aside class="admin-sidebar p-3 flex-shrink-0">
-        <a href="{{ path('admin_dashboard') }}" class="d-flex align-items-center text-white text-decoration-none mb-4 fs-5 fw-bold">
-            <i class="bi bi-ticket-perforated-fill me-2" style="color: var(--eh-accent)"></i> {{ site_name }} <span class="badge bg-secondary ms-2 fs-6">Admin</span>
-        </a>
-        <nav class="nav flex-column gap-1">
-            {% for item in menu %}
-                {% if item.route %}
-                    <a class="nav-link {{ route starts with item.prefix or (item.also is defined and route starts with item.also) ? 'active' }}" href="{{ path(item.route) }}"><i class="bi {{ item.icon }} me-2"></i>{{ item.label }}</a>
-                {% else %}
-                    <span class="nav-link disabled"><i class="bi {{ item.icon }} me-2"></i>{{ item.label }} <small>(étape {{ item.step }})</small></span>
-                {% endif %}
-            {% endfor %}
-        </nav>
-        <hr class="border-secondary">
-        <a class="nav-link text-light small" href="{{ path('app_home') }}"><i class="bi bi-arrow-left"></i> Retour au site</a>
-        <a class="nav-link text-danger small mt-2" href="{{ logout_path() }}"><i class="bi bi-box-arrow-right"></i> Déconnexion</a>
+        <div class="d-flex justify-content-between align-items-center mb-lg-4">
+            <a href="{{ path('admin_dashboard') }}" class="d-flex align-items-center text-white text-decoration-none fs-5 fw-bold">
+                <i class="bi bi-ticket-perforated-fill me-2 text-accent"></i> {{ site_name }} <span class="badge bg-secondary ms-2 fs-6">Admin</span>
+            </a>
+            <button class="btn btn-outline-light d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#adminMenu" aria-controls="adminMenu" aria-expanded="false" aria-label="Menu d'administration">
+                <i class="bi bi-list" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="collapse d-lg-block" id="adminMenu">
+            <nav class="nav flex-column gap-1 pt-3 pt-lg-0" aria-label="Administration">
+                {% for item in menu %}
+                    {% if item.route %}
+                        <a class="nav-link {{ route starts with item.prefix or (item.also is defined and route starts with item.also) ? 'active' }}" href="{{ path(item.route) }}"><i class="bi {{ item.icon }} me-2"></i>{{ item.label }}</a>
+                    {% else %}
+                        <span class="nav-link disabled"><i class="bi {{ item.icon }} me-2"></i>{{ item.label }} <small>(étape {{ item.step }})</small></span>
+                    {% endif %}
+                {% endfor %}
+            </nav>
+            <hr class="border-secondary">
+            <a class="nav-link text-light small" href="{{ path('app_home') }}"><i class="bi bi-arrow-left"></i> Retour au site</a>
+            <a class="nav-link text-danger small mt-2" href="{{ logout_path() }}"><i class="bi bi-box-arrow-right"></i> Déconnexion</a>
+        </div>
     </aside>
 
-    <div class="flex-grow-1 p-3 p-md-4" style="min-width: 0">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h1 class="h3 mb-0">{% block page_title %}{% endblock %}</h1>
+    <div class="admin-content flex-grow-1 p-3 p-md-4">
+        <div class="d-flex flex-wrap flex-md-nowrap justify-content-between align-items-center gap-2 mb-4">
+            <h1 class="h3 mb-0 text-break">{% block page_title %}{% endblock %}</h1>
             <span class="text-muted small"><i class="bi bi-person-badge"></i> {{ app.user.fullName }}</span>
         </div>
         {{ include('partials/_flashes.html.twig') }}
