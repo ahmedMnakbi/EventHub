@@ -7,6 +7,7 @@ use App\Entity\ReservationItem;
 use App\Entity\TicketType;
 use App\Enum\ReservationStatus;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -21,6 +22,7 @@ class TicketTypeRepository extends ServiceEntityRepository
 
     /**
      * Ticket types with their event, venue and zone, in a single query.
+     * Always reads the current data, even for entities that are already loaded.
      *
      * @param list<int> $ids
      *
@@ -38,13 +40,20 @@ class TicketTypeRepository extends ServiceEntityRepository
             ->orderBy('t.price', 'ASC')
             ->addOrderBy('t.id', 'ASC')
             ->getQuery()
+            ->setHint(Query::HINT_REFRESH, true)
             ->getResult();
     }
 
     /** Places still on sale: quantity − tickets of the reservations that are not cancelled. */
     public function getRemaining(TicketType $type): int
     {
-        $sold = (int) $this->getEntityManager()->createQueryBuilder()
+        return max(0, (int) $type->getQuantity() - $this->getSold($type));
+    }
+
+    /** Tickets of the reservations that are not cancelled. */
+    public function getSold(TicketType $type): int
+    {
+        return (int) $this->getEntityManager()->createQueryBuilder()
             ->select('COALESCE(SUM(i.quantity), 0)')
             ->from(ReservationItem::class, 'i')
             ->innerJoin('i.reservation', 'r')
@@ -54,8 +63,6 @@ class TicketTypeRepository extends ServiceEntityRepository
             ->setParameter('cancelled', ReservationStatus::Cancelled)
             ->getQuery()
             ->getSingleScalarResult();
-
-        return max(0, (int) $type->getQuantity() - $sold);
     }
 
     /**

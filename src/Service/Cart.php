@@ -87,6 +87,11 @@ class Cart
         return $this->read()['quantities'] === [];
     }
 
+    public function getEventId(): ?int
+    {
+        return $this->read()['event'];
+    }
+
     /** Number of places in the cart, shown in the menu of every page. */
     public function count(): int
     {
@@ -117,6 +122,12 @@ class Cart
             fn (TicketType $t) => new CartLine($t, $quantities[$t->getId()], $remaining[$t->getId()]),
             $ticketTypes,
         );
+    }
+
+    /** @param list<CartLine> $lines */
+    public function getTotal(array $lines): string
+    {
+        return array_reduce($lines, fn (string $sum, CartLine $line) => bcadd($sum, $line->getSubtotal(), 2), '0.00');
     }
 
     /** @param array<int, int> $quantities the cart as it would be after the change */

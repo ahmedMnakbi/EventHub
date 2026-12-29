@@ -6,7 +6,6 @@ use App\Entity\Reservation;
 use App\Entity\TicketType;
 use App\Exception\CartException;
 use App\Service\Cart;
-use App\Service\CartLine;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -28,7 +27,7 @@ class CartController extends AbstractController
         return $this->render('cart/show.html.twig', [
             'lines' => $lines,
             'event' => $lines !== [] ? $lines[0]->ticketType->getEvent() : null,
-            'total' => array_reduce($lines, fn (string $sum, CartLine $line) => bcadd($sum, $line->getSubtotal(), 2), '0.00'),
+            'total' => $this->cart->getTotal($lines),
             'max_places' => Reservation::MAX_PLACES,
         ]);
     }

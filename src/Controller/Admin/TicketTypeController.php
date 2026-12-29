@@ -5,8 +5,11 @@ namespace App\Controller\Admin;
 use App\Entity\Event;
 use App\Entity\TicketType;
 use App\Form\TicketTypeFormType;
+use App\Repository\ReservationItemRepository;
+use App\Repository\TicketTypeRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -42,10 +45,15 @@ class TicketTypeController extends AbstractController
     }
 
     #[Route('/admin/billets/{id<\d+>}/modifier', name: 'admin_ticket_type_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, TicketType $ticketType, EntityManagerInterface $entityManager): Response
+    public function edit(Request $request, TicketType $ticketType, EntityManagerInterface $entityManager, TicketTypeRepository $ticketTypeRepository): Response
     {
         $form = $this->createForm(TicketTypeFormType::class, $ticketType, ['venue' => $ticketType->getEvent()->getVenue()]);
         $form->handleRequest($request);
+
+        // Places already sold cannot be taken back by lowering the quantity.
+        if ($form->isSubmitted() && $form->isValid() && $ticketType->getQuantity() < $sold = $ticketTypeRepository->getSold($ticketType)) {
+            $form->get('quantity')->addError(new FormError(sprintf('%d place(s) sont déjà réservées.', $sold)));
+        }
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
@@ -66,7 +74,7 @@ class TicketTypeController extends AbstractController
     }
 
     #[Route('/admin/billets/{id<\d+>}/supprimer', name: 'admin_ticket_type_delete', methods: ['POST'])]
-    public function delete(Request $request, TicketType $ticketType, EntityManagerInterface $entityManager): Response
+    public function delete(Request $request, TicketType $ticketType, EntityManagerInterface $entityManager, ReservationItemRepository $reservationItemRepository): Response
     {
         $event = $ticketType->getEvent();
         $redirect = $this->redirectToRoute('admin_event_show', ['id' => $event->getId()]);
@@ -77,7 +85,11 @@ class TicketTypeController extends AbstractController
             return $redirect;
         }
 
-        // Step 6 (reservations) adds: refuse when this ticket type has already been reserved.
+        if ($reservationItemRepository->count(['ticketType' => $ticketType]) > 0) {
+            $this->addFlash('danger', sprintf('Impossible de supprimer « %s » : ce billet a déjà été réservé.', $ticketType->getName()));
+
+            return $redirect;
+        }
 
         // A published event must keep at least one ticket type.
         if ($event->isPublished() && $event->getTicketTypes()->count() <= 1) {

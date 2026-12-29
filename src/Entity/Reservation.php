@@ -111,6 +111,12 @@ class Reservation
         return $this->status === ReservationStatus::Cancelled;
     }
 
+    /** Until the event starts, like booking. */
+    public function isCancellable(): bool
+    {
+        return !$this->isCancelled() && $this->getEvent()?->getStartAt() > new \DateTimeImmutable();
+    }
+
     public function getTotal(): string
     {
         return $this->total;

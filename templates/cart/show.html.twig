@@ -71,8 +71,11 @@
                     <div class="d-flex justify-content-between fs-5 fw-semibold mb-3">
                         <span>Total</span><span class="text-nowrap">{{ total|number_format(2, ',', ' ') }} DT</span>
                     </div>
-                    {# Étape 6a, suite : lien vers app_checkout, si event.bookable et si toutes les lignes sont disponibles #}
-                    <button type="button" class="btn btn-primary w-100 mb-2" disabled>Valider la réservation <span class="badge text-bg-light">bientôt</span></button>
+                    {% if event.bookable and lines|filter(l => not l.available) is empty %}
+                        <a href="{{ path('app_checkout') }}" class="btn btn-primary w-100 mb-2">Valider la réservation</a>
+                    {% else %}
+                        <button type="button" class="btn btn-primary w-100 mb-2" disabled>Valider la réservation</button>
+                    {% endif %}
                     <form method="post" action="{{ path('app_cart_clear') }}"
                           data-controller="confirm" data-action="submit->confirm#ask" data-confirm-message-value="Vider le panier ?">
                         <input type="hidden" name="_token" value="{{ csrf_token('cart-clear') }}">

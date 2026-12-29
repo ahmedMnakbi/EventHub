@@ -14,7 +14,7 @@
                     <a class="nav-link {{ route == 'app_account' ? 'active' }}" href="{{ path('app_account') }}"><i class="bi bi-person"></i> Mon profil</a>
                     <a class="nav-link {{ route == 'app_account_edit' ? 'active' }}" href="{{ path('app_account_edit') }}"><i class="bi bi-pencil"></i> Modifier mes infos</a>
                     <a class="nav-link {{ route == 'app_account_password' ? 'active' }}" href="{{ path('app_account_password') }}"><i class="bi bi-key"></i> Mot de passe</a>
-                    <span class="nav-link disabled"><i class="bi bi-ticket"></i> Mes réservations <span class="badge text-bg-light">étape 6</span></span>
+                    <a class="nav-link {{ route starts with 'app_reservation' ? 'active' }}" href="{{ path('app_reservation_index') }}"><i class="bi bi-ticket"></i> Mes réservations</a>
                 </nav>
             </div>
         </aside>
