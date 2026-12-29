@@ -47,11 +47,15 @@ class TicketTypeController extends AbstractController
     #[Route('/admin/billets/{id<\d+>}/modifier', name: 'admin_ticket_type_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, TicketType $ticketType, EntityManagerInterface $entityManager, TicketTypeRepository $ticketTypeRepository): Response
     {
-        $form = $this->createForm(TicketTypeFormType::class, $ticketType, ['venue' => $ticketType->getEvent()->getVenue()]);
+        $sold = $ticketTypeRepository->getSold($ticketType);
+        $form = $this->createForm(TicketTypeFormType::class, $ticketType, [
+            'venue' => $ticketType->getEvent()->getVenue(),
+            'zone_locked' => $sold > 0,
+        ]);
         $form->handleRequest($request);
 
         // Places already sold cannot be taken back by lowering the quantity.
-        if ($form->isSubmitted() && $form->isValid() && $ticketType->getQuantity() < $sold = $ticketTypeRepository->getSold($ticketType)) {
+        if ($form->isSubmitted() && $form->isValid() && $ticketType->getQuantity() < $sold) {
             $form->get('quantity')->addError(new FormError(sprintf('%d place(s) sont déjà réservées.', $sold)));
         }
 

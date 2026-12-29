@@ -40,7 +40,7 @@ Connectez-vous en SSH avec l'utilisateur créé en même temps que le compte :
 ```bash
 ssh VOTRE_COMPTE@ssh-VOTRE_COMPTE.alwaysdata.net
 php -v                  # 8.2 ou plus
-php -m | grep intl      # doit afficher intl
+php -m | grep -E 'intl|bcmath'      # doit afficher les deux
 git clone https://github.com/ahmedMnakbi/EventHub.git ~/eventhub
 cd ~/eventhub
 ```
