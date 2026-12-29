@@ -5,6 +5,7 @@
 | Cahier des charges | [cahier-des-charges.pdf](cahier-des-charges.pdf) |
 | Cas d'utilisation (client, administrateur, descriptions) | [cas-utilisation.pdf](cas-utilisation.pdf) |
 | Diagramme de classes | [diagramme-de-classes.pdf](diagramme-de-classes.pdf) |
+| Mise en ligne du site | [DEPLOIEMENT.md](DEPLOIEMENT.md) |
 
 ## Diagramme de classes
 

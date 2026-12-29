@@ -38,9 +38,10 @@ Cochez vos tâches (`[x]`) dans la même Pull Request que le code.
 
 ### Étape 11 : production (`feature/production`)
 
+- [x] Configuration de production et guide de déploiement (`docs/DEPLOIEMENT.md`)
 - [ ] `APP_ENV=prod`, secret fort, assets compilés
 - [ ] Hébergement gratuit, HTTPS, base de données en ligne
-- [ ] Mise à jour finale du README et du scénario de démo
+- [ ] Mise à jour finale du README
 
 **À savoir présenter :** modélisation, authentification, upload sécurisé, règles des zones et des billets, déploiement.
 
