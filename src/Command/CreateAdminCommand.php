@@ -56,7 +56,8 @@ class CreateAdminCommand extends Command
             ->setLastName($io->ask('Nom', 'EventHub'))
             ->setRoles([User::ROLE_ADMIN]);
 
-        $plain = (string) $io->askHidden('Mot de passe (8 caractères minimum)', function (?string $value) {
+        $io->text(PasswordConstraints::HELP);
+        $plain = (string) $io->askHidden('Mot de passe', function (?string $value) {
             // Same rules as the registration form.
             $errors = $this->validator->validate($value, PasswordConstraints::all());
             if (\count($errors) > 0) {

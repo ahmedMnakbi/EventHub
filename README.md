@@ -127,7 +127,7 @@ php bin/console doctrine:migrations:migrate -n
 php bin/console app:create-admin votre.email@exemple.com
 ```
 
-La commande demande un prénom, un nom et un mot de passe. Le mot de passe est masqué pendant la saisie. Il faut au moins 8 caractères et un mot de passe assez robuste, par exemple avec des majuscules, des chiffres et des symboles.
+La commande demande un prénom, un nom et un mot de passe. Le mot de passe est masqué pendant la saisie. Il faut au moins 13 caractères variés : majuscules, minuscules, chiffres et symboles.
 
 ### 7. Lancer le site
 
