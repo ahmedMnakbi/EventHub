@@ -30,7 +30,7 @@ class RegistrationFormType extends AbstractType
                 'invalid_message' => 'Les deux mots de passe doivent être identiques.',
                 'first_options' => [
                     'label' => 'Mot de passe',
-                    'help' => '8 caractères minimum, mélangez lettres, chiffres et symboles.',
+                    'help' => PasswordConstraints::HELP,
                     'attr' => ['autocomplete' => 'new-password'],
                 ],
                 'second_options' => [

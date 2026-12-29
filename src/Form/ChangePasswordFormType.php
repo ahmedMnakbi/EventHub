@@ -21,7 +21,7 @@ class ChangePasswordFormType extends AbstractType
             ->add('newPassword', RepeatedType::class, [
                 'type' => PasswordType::class,
                 'invalid_message' => 'Les deux mots de passe doivent être identiques.',
-                'first_options' => ['label' => 'Nouveau mot de passe', 'attr' => ['autocomplete' => 'new-password']],
+                'first_options' => ['label' => 'Nouveau mot de passe', 'help' => PasswordConstraints::HELP, 'attr' => ['autocomplete' => 'new-password']],
                 'second_options' => ['label' => 'Confirmer le nouveau mot de passe', 'attr' => ['autocomplete' => 'new-password']],
                 'constraints' => PasswordConstraints::all(),
             ])
