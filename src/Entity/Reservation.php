@@ -15,6 +15,9 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Index(columns: ['status'], name: 'idx_reservation_status')]
 class Reservation
 {
+    /** Limit per reservation, so that one client cannot block a whole event. */
+    public const MAX_PLACES = 10;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]

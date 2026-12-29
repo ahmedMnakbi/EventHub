@@ -11,6 +11,7 @@ use App\Entity\Venue;
 use App\Entity\Zone;
 use App\Enum\ReservationStatus;
 use App\Repository\TicketTypeRepository;
+use App\Tests\CreatesEvents;
 use Doctrine\DBAL\Exception\ForeignKeyConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -18,6 +19,8 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 /** Every test runs in a transaction that is rolled back: the test database stays empty. */
 class TicketTypeRepositoryTest extends KernelTestCase
 {
+    use CreatesEvents;
+
     private EntityManagerInterface $entityManager;
     private TicketTypeRepository $repository;
     private User $user;
@@ -137,20 +140,5 @@ class TicketTypeRepositoryTest extends KernelTestCase
         $this->entityManager->flush();
 
         return $reservation;
-    }
-
-    private function createEvent(Category $category, Venue $venue): Event
-    {
-        return (new Event())->setTitle('Concert de test')->setDescription('Une description assez longue pour le test.')
-            ->setStartAt(new \DateTimeImmutable('+1 month'))->setEndAt(new \DateTimeImmutable('+1 month +2 hours'))
-            ->setCategory($category)->setVenue($venue);
-    }
-
-    private function createTicketType(Event $event, Zone $zone, string $name, string $price, int $quantity): TicketType
-    {
-        $type = (new TicketType())->setName($name)->setPrice($price)->setQuantity($quantity)->setZone($zone);
-        $event->addTicketType($type);
-
-        return $type;
     }
 }

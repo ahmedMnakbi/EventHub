@@ -115,6 +115,12 @@ class Event
         return $this->endAt !== null && $this->endAt < new \DateTimeImmutable();
     }
 
+    /** Tickets can be reserved until the event starts (isPast() waits for its end). */
+    public function isBookable(): bool
+    {
+        return $this->isPublished() && $this->startAt > new \DateTimeImmutable();
+    }
+
     /** Cheapest ticket price ("à partir de"), as a decimal string, or null when no ticket exists. */
     public function getMinPrice(): ?string
     {

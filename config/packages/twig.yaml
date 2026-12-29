@@ -4,6 +4,8 @@ twig:
     globals:
         site_name: 'EventHub'
         event_upload_path: '%app.event_upload_path%'
+        # Number of places in the menu: cart.count
+        cart: '@App\Service\Cart'
 
 when@test:
     twig:

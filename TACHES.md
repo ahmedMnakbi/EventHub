@@ -50,10 +50,10 @@ Cochez vos tâches (`[x]`) dans la même Pull Request que le code.
 
 ### Étape 6a : panier et réservations (`feature/reservations`), **prioritaire**
 
-- [ ] Énumération `ReservationStatus` (en attente, confirmée, annulée)
-- [ ] Entités `Reservation` et `ReservationItem`, avec leur migration
-- [ ] Calcul des places restantes : quantité − billets des réservations non annulées
-- [ ] Panier en session, pour **un seul événement** : ajouter, modifier, retirer, vider
+- [x] Énumération `ReservationStatus` (en attente, confirmée, annulée)
+- [x] Entités `Reservation` et `ReservationItem`, avec leur migration
+- [x] Calcul des places restantes : quantité − billets des réservations non annulées
+- [x] Panier en session, pour **un seul événement** : ajouter, modifier, retirer, vider
 - [ ] Validation du panier dans une **transaction** avec verrou, pour éviter la survente
 - [ ] Prix relus en base et copiés dans `unitPrice`, jamais reçus du navigateur
 - [ ] « Mes réservations » : liste, détail, annulation si l'événement n'a pas eu lieu

@@ -8,9 +8,15 @@
         <div class="collapse navbar-collapse" id="mainNav">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link {{ route == 'app_home' ? 'active' }}" href="{{ path('app_home') }}">Accueil</a></li>
-                {# Les liens "Événements" et "Panier" seront ajoutés aux étapes 5 et 6 #}
+                {# Le lien "Événements" sera ajouté à l'étape 5 #}
             </ul>
             <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item">
+                    <a class="nav-link {{ route == 'app_cart' ? 'active' }}" href="{{ path('app_cart') }}">
+                        <i class="bi bi-cart3"></i> Panier
+                        {% if cart.count > 0 %}<span class="badge rounded-pill text-bg-primary">{{ cart.count }}</span>{% endif %}
+                    </a>
+                </li>
                 {% if app.user %}
                     {% if is_granted('ROLE_ADMIN') %}
                         <li class="nav-item"><a class="nav-link" href="{{ path('admin_dashboard') }}"><i class="bi bi-speedometer2"></i> Administration</a></li>

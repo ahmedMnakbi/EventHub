@@ -19,6 +19,28 @@ class TicketTypeRepository extends ServiceEntityRepository
         parent::__construct($registry, TicketType::class);
     }
 
+    /**
+     * Ticket types with their event, venue and zone, in a single query.
+     *
+     * @param list<int> $ids
+     *
+     * @return list<TicketType>
+     */
+    public function findForCart(array $ids): array
+    {
+        return $this->createQueryBuilder('t')
+            ->addSelect('e', 'v', 'z')
+            ->innerJoin('t.event', 'e')
+            ->innerJoin('e.venue', 'v')
+            ->innerJoin('t.zone', 'z')
+            ->where('t.id IN (:ids)')
+            ->setParameter('ids', $ids)
+            ->orderBy('t.price', 'ASC')
+            ->addOrderBy('t.id', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
     /** Places still on sale: quantity − tickets of the reservations that are not cancelled. */
     public function getRemaining(TicketType $type): int
     {

@@ -67,3 +67,6 @@ main { flex: 1 0 auto; }
     height: 128px;
     object-fit: cover;
 }
+
+/* Quantity field of the cart */
+.cart-quantity { width: 4.5rem; }
