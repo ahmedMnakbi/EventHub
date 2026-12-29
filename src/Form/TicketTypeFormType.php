@@ -31,6 +31,9 @@ class TicketTypeFormType extends AbstractType
                 'class' => Zone::class,
                 'label' => 'Zone',
                 'placeholder' => '— Choisir —',
+                // Clients chose this zone: a disabled field ignores any submitted value.
+                'disabled' => $options['zone_locked'],
+                'help' => $options['zone_locked'] ? 'Des places sont déjà réservées : la zone ne peut plus changer.' : null,
                 // Only the zones of the event's venue can be chosen (any other id is rejected).
                 'query_builder' => fn (EntityRepository $r) => $r->createQueryBuilder('z')
                     ->andWhere('z.venue = :venue')
@@ -53,8 +56,9 @@ class TicketTypeFormType extends AbstractType
 
     public function configureOptions(OptionsResolver $resolver): void
     {
-        $resolver->setDefaults(['data_class' => TicketType::class]);
+        $resolver->setDefaults(['data_class' => TicketType::class, 'zone_locked' => false]);
         $resolver->setRequired('venue');
         $resolver->setAllowedTypes('venue', Venue::class);
+        $resolver->setAllowedTypes('zone_locked', 'bool');
     }
 }

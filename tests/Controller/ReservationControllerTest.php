@@ -273,6 +273,29 @@ class ReservationControllerTest extends WebTestCase
         self::assertSame(0, $this->remaining($this->vip));
     }
 
+    public function testZoneCannotChangeOnceReserved(): void
+    {
+        $venue = $this->event->getVenue();
+        $venue->setCapacity(200)->addZone($pelouse = (new Zone())->setName('Pelouse')->setCapacity(100));
+        $this->entityManager->persist($pelouse);
+        $this->reserve($this->other, $this->vip, 1);
+        $this->user->setRoles(['ROLE_ADMIN']);
+        $this->entityManager->flush();
+        $this->login($this->user);
+
+        // The standard ticket has no reservation: its zone can still change.
+        foreach ([[$this->vip, 'Chaises'], [$this->standard, 'Pelouse']] as [$type, $expected]) {
+            $url = "/admin/billets/{$type->getId()}/modifier";
+            $values = $this->client->request('GET', $url)->filter('form[name="ticket_type_form"]')->form()->getPhpValues();
+            // Sent even when the field is disabled, like a tampered form.
+            $values['ticket_type_form']['zone'] = (string) $pelouse->getId();
+            $this->client->request('POST', $url, $values);
+            self::assertResponseStatusCodeSame(302);
+            $this->entityManager->clear();
+            self::assertSame($expected, $this->entityManager->find(TicketType::class, $type->getId())->getZone()->getName());
+        }
+    }
+
     private function createUser(string $email): User
     {
         return (new User())->setEmail($email)->setPassword('not-a-real-hash')->setFirstName('Test')->setLastName('Client');
