@@ -24,24 +24,24 @@
         {% endembed %}
 
         <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
+            <table class="table table-hover align-middle mb-0 table-stack">
                 <thead class="table-light">
                     <tr>
                         <th>{{ knp_pagination_sortable(venues, 'Nom', 'v.name') }}</th>
                         <th class="d-none d-md-table-cell">Adresse</th>
                         <th>{{ knp_pagination_sortable(venues, 'Ville', 'v.city') }}</th>
-                        <th class="text-end d-none d-sm-table-cell">{{ knp_pagination_sortable(venues, 'Capacité', 'v.capacity') }}</th>
+                        <th class="text-end">{{ knp_pagination_sortable(venues, 'Capacité', 'v.capacity') }}</th>
                         <th class="text-end">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for venue in venues %}
                         <tr>
-                            <td><a href="{{ path('admin_venue_show', {id: venue.id}) }}" class="fw-semibold text-decoration-none">{{ venue.name }}</a></td>
+                            <td class="cell-main"><a href="{{ path('admin_venue_show', {id: venue.id}) }}" class="fw-semibold text-decoration-none">{{ venue.name }}</a></td>
                             <td class="d-none d-md-table-cell text-muted">{{ venue.address }}</td>
                             <td>{{ venue.city }}</td>
-                            <td class="text-end d-none d-sm-table-cell">{{ venue.capacity|number_format(0, ',', ' ') }}</td>
-                            <td class="text-end text-nowrap">
+                            <td class="text-end">{{ venue.capacity|number_format(0, ',', ' ') }}<span class="d-md-none"> places</span></td>
+                            <td class="cell-actions text-end text-nowrap">
                                 <a href="{{ path('admin_venue_show', {id: venue.id}) }}" class="btn btn-sm btn-outline-secondary" title="Détails et zones"><i class="bi bi-eye"></i></a>
                                 <a href="{{ path('admin_venue_edit', {id: venue.id}) }}" class="btn btn-sm btn-outline-primary" title="Modifier"><i class="bi bi-pencil"></i></a>
                                 {{ include('admin/_delete_form.html.twig', {
@@ -52,7 +52,7 @@
                             </td>
                         </tr>
                     {% else %}
-                        <tr><td colspan="5" class="text-center text-muted py-4">Aucun lieu trouvé.</td></tr>
+                        <tr><td colspan="5" class="cell-empty text-center text-muted py-4">Aucun lieu trouvé.</td></tr>
                     {% endfor %}
                 </tbody>
             </table>

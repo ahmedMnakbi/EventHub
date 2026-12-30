@@ -3,22 +3,27 @@
 {% block title %}Inscription{% endblock %}
 
 {% block body %}
-    <div class="card auth-card auth-card-wide mx-auto p-4 p-md-5">
-        <h1 class="h3 mb-4 text-center">Créer un compte</h1>
+    <div class="ticket auth-ticket mx-auto my-md-4">
+        <div class="ticket-main">
+            <h1 class="h3 mb-4">Créer un compte</h1>
 
-        {{ form_start(registrationForm) }}
-            <div class="row">
-                <div class="col-md-6">{{ form_row(registrationForm.firstName) }}</div>
-                <div class="col-md-6">{{ form_row(registrationForm.lastName) }}</div>
-            </div>
-            {{ form_row(registrationForm.email) }}
-            {{ form_row(registrationForm.phone) }}
-            {{ form_row(registrationForm.plainPassword.first) }}
-            {{ form_row(registrationForm.plainPassword.second) }}
-            {{ form_row(registrationForm.agreeTerms) }}
-            <button type="submit" class="btn btn-primary w-100">S'inscrire</button>
-        {{ form_end(registrationForm) }}
-
-        <p class="text-center mt-4 mb-0 small">Déjà inscrit ? <a href="{{ path('app_login') }}">Connectez-vous</a></p>
+            {{ form_start(registrationForm) }}
+                <div class="row">
+                    <div class="col-md-6">{{ form_row(registrationForm.firstName) }}</div>
+                    <div class="col-md-6">{{ form_row(registrationForm.lastName) }}</div>
+                </div>
+                {{ form_row(registrationForm.email) }}
+                {{ form_row(registrationForm.phone) }}
+                {{ form_row(registrationForm.plainPassword.first) }}
+                {{ form_row(registrationForm.plainPassword.second) }}
+                {{ form_row(registrationForm.agreeTerms) }}
+                <button type="submit" class="btn btn-primary w-100">S'inscrire</button>
+            {{ form_end(registrationForm) }}
+        </div>
+        <div class="ticket-stub ticket-blue d-flex flex-column justify-content-center">
+            <p class="h4 mb-2">Déjà inscrit ?</p>
+            <p>Vos réservations sont dans votre compte.</p>
+            <div><a href="{{ path('app_login') }}" class="btn btn-outline-primary">Connectez-vous</a></div>
+        </div>
     </div>
 {% endblock %}

@@ -3,7 +3,7 @@
 {% block title %}Panier{% endblock %}
 
 {% block body %}
-    <h1 class="h3 mb-4"><i class="bi bi-cart3"></i> Mon panier</h1>
+    <h1 class="h3 mb-4">Mon panier</h1>
 
     {% if lines is empty %}
         <div class="card p-5 text-center">
@@ -36,18 +36,18 @@
                                         <div class="fw-semibold">{{ ticket.name }}</div>
                                         <div class="small text-muted">{{ ticket.zone.name }} · {{ ticket.price|number_format(2, ',', ' ') }} DT la place</div>
                                     </div>
-                                    <div class="d-flex align-items-center gap-2">
+                                    <div class="d-flex flex-wrap align-items-center gap-2">
                                         <form method="post" action="{{ path('app_cart_update', {id: ticket.id}) }}" class="d-flex gap-1">
                                             <input type="hidden" name="_token" value="{{ csrf_token('cart-update-' ~ ticket.id) }}">
                                             <input type="number" name="quantity" value="{{ line.quantity }}" min="1" max="{{ max_places }}" required
                                                    class="form-control form-control-sm cart-quantity" aria-label="Nombre de places {{ ticket.name }}">
-                                            <button type="submit" class="btn btn-sm btn-outline-primary" title="Mettre à jour la quantité"><i class="bi bi-arrow-repeat"></i></button>
+                                            <button type="submit" class="btn btn-sm btn-outline-primary" >Mettre à jour</button>
                                         </form>
                                         <form method="post" action="{{ path('app_cart_remove', {id: ticket.id}) }}">
                                             <input type="hidden" name="_token" value="{{ csrf_token('cart-remove-' ~ ticket.id) }}">
-                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Retirer du panier"><i class="bi bi-trash"></i></button>
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Retirer du panier" aria-label="Retirer {{ ticket.name }} du panier"><i class="bi bi-trash" aria-hidden="true"></i></button>
                                         </form>
-                                        <span class="fw-semibold text-nowrap text-end ms-2">{{ line.subtotal|number_format(2, ',', ' ') }} DT</span>
+                                        <span class="fw-semibold text-nowrap text-end ms-2 cart-subtotal">{{ line.subtotal|number_format(2, ',', ' ') }} DT</span>
                                     </div>
                                 </div>
                                 {% if not line.available %}
@@ -63,13 +63,13 @@
             </div>
 
             <div class="col-lg-4">
-                <div class="card p-3 p-md-4">
+                <div class="card p-3 p-md-4 cart-summary">
                     <h2 class="h5">Récapitulatif</h2>
                     <div class="d-flex justify-content-between small text-muted mb-2">
                         <span>Places</span><span>{{ cart.count }} / {{ max_places }}</span>
                     </div>
-                    <div class="d-flex justify-content-between fs-5 fw-semibold mb-3">
-                        <span>Total</span><span class="text-nowrap">{{ total|number_format(2, ',', ' ') }} DT</span>
+                    <div class="d-flex justify-content-between align-items-baseline mb-3">
+                        <span class="fw-semibold">Total</span><span class="ticket-total text-nowrap">{{ total|number_format(2, ',', ' ') }} DT</span>
                     </div>
                     {% if event.bookable and lines|filter(l => not l.available) is empty %}
                         <a href="{{ path('app_checkout') }}" class="btn btn-primary w-100 mb-2">Valider la réservation</a>

@@ -6,7 +6,7 @@
     {% set event = reservation.event %}
     <a href="{{ path('app_reservation_index') }}" class="text-decoration-none mb-3"><i class="bi bi-arrow-left"></i> Mes réservations</a>
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <h1 class="h4 mb-0">{{ event.title }}</h1>
+        <h1 class="h3 mb-0 text-break">{{ event.title }}</h1>
         <span class="badge text-bg-{{ reservation.status.color }}">{{ reservation.status.label }}</span>
     </div>
     {% if reservation.expired %}
@@ -24,11 +24,21 @@
     {% elseif reservation.status.value == 'pending' %}
         <div class="alert alert-secondary"><i class="bi bi-hourglass-bottom"></i> Cette réservation ne peut plus être payée.</div>
     {% endif %}
-    <dl class="row">
-        <dt class="col-sm-4">Référence</dt><dd class="col-sm-8">{{ reservation.reference }}</dd>
+    <div class="ticket reservation-detail mb-4">
+        <div class="ticket-main">
+            <div class="ticket-date">{{ event.startAt|date('d/m') }}</div>
+            <div class="fw-semibold mb-3">{{ event.startAt|date('Y à H:i') }}</div>
+            <div class="fw-semibold">{{ event.venue.name }}</div>
+            <div>{{ event.venue.address }}, {{ event.venue.city }}</div>
+        </div>
+        <div class="ticket-stub d-flex flex-column justify-content-center">
+            <div class="ticket-total mb-2">{{ reservation.totalQuantity }} place{{ reservation.totalQuantity > 1 ? 's' }}</div>
+            <div class="small">Référence</div>
+            <div class="fw-semibold">{{ reservation.reference }}</div>
+        </div>
+    </div>
+    <dl class="row mb-2">
         <dt class="col-sm-4">Réservée le</dt><dd class="col-sm-8">{{ reservation.createdAt|date('d/m/Y à H:i') }}</dd>
-        <dt class="col-sm-4">Date</dt><dd class="col-sm-8">{{ event.startAt|date('d/m/Y à H:i') }}</dd>
-        <dt class="col-sm-4">Lieu</dt><dd class="col-sm-8">{{ event.venue.name }}, {{ event.venue.address }} ({{ event.venue.city }})</dd>
         {% if payment %}
             <dt class="col-sm-4">Paiement</dt>
             <dd class="col-sm-8"><span class="badge text-bg-{{ payment.status.color }}">{{ payment.status.label }}</span>{% if payment.paidAt %} {{ payment.status.value == 'paid' ? 'le' : '(payé le' }} {{ payment.paidAt|date('d/m/Y à H:i') }}{{ payment.status.value == 'paid' ? '' : ')' }}{% endif %}</dd>

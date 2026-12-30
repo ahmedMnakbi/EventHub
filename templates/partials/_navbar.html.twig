@@ -1,9 +1,9 @@
 {% set route = app.current_route %}
-<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+<nav class="navbar navbar-expand-lg site-nav sticky-top">
     <div class="container">
         <a class="navbar-brand" href="{{ path('app_home') }}"><i class="bi bi-ticket-perforated-fill"></i> {{ site_name }}</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menu">
-            <span class="navbar-toggler-icon"></span>
+            <i class="bi bi-list" aria-hidden="true"></i>
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
             <ul class="navbar-nav me-auto">
@@ -14,7 +14,7 @@
                 <li class="nav-item">
                     <a class="nav-link {{ route == 'app_cart' ? 'active' }}" href="{{ path('app_cart') }}">
                         <i class="bi bi-cart3"></i> Panier
-                        {% if cart.count > 0 %}<span class="badge rounded-pill text-bg-primary">{{ cart.count }}</span>{% endif %}
+                        {% if cart.count > 0 %}<span class="badge rounded-pill">{{ cart.count }}</span>{% endif %}
                     </a>
                 </li>
                 {% if app.user %}
@@ -34,7 +34,7 @@
                     </li>
                 {% else %}
                     <li class="nav-item"><a class="nav-link {{ route == 'app_login' ? 'active' }}" href="{{ path('app_login') }}">Connexion</a></li>
-                    <li class="nav-item ms-lg-2"><a class="btn btn-primary btn-sm" href="{{ path('app_register') }}">Inscription</a></li>
+                    <li class="nav-item ms-lg-2"><a class="btn btn-accent btn-sm" href="{{ path('app_register') }}">Inscription</a></li>
                 {% endif %}
             </ul>
         </div>
