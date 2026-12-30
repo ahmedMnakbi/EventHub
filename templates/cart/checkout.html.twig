@@ -5,7 +5,7 @@
 {% block body %}
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <h1 class="h3 mb-4"><i class="bi bi-check2-circle"></i> Valider ma réservation</h1>
+            <h1 class="h3 mb-4">Valider ma réservation</h1>
             <div class="card p-3 p-md-4">
                 <h2 class="h5 mb-1">{{ event.title }}</h2>
                 <p class="small text-muted">
@@ -19,8 +19,8 @@
                             <span class="text-nowrap">{{ line.subtotal|number_format(2, ',', ' ') }} DT</span>
                         </li>
                     {% endfor %}
-                    <li class="list-group-item px-0 d-flex justify-content-between fs-5 fw-semibold">
-                        <span>Total</span><span class="text-nowrap">{{ total|number_format(2, ',', ' ') }} DT</span>
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-baseline">
+                        <span class="fw-semibold">Total</span><span class="ticket-total text-nowrap">{{ total|number_format(2, ',', ' ') }} DT</span>
                     </li>
                 </ul>
                 <p class="small text-muted">Réservation au nom de {{ app.user.fullName }} ({{ app.user.email }}). Elle peut être annulée jusqu'au début de l'événement.</p>

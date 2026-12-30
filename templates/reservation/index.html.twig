@@ -3,22 +3,30 @@
 {% block title %}Mes réservations{% endblock %}
 
 {% block account_content %}
-    <h1 class="h4 mb-4">Mes réservations</h1>
-    {% for reservation in reservations %}
-        {% set event = reservation.event %}
-        <a href="{{ path('app_reservation_show', {reference: reservation.reference}) }}" class="d-flex flex-wrap justify-content-between align-items-center gap-2 py-3 border-bottom text-decoration-none text-body">
-            <div>
-                <div class="fw-semibold">{{ event.title }}</div>
-                <div class="small text-muted">{{ event.startAt|date('d/m/Y à H:i') }} · {{ event.venue.city }}</div>
-                <div class="small text-muted">{{ reservation.reference }} · {{ reservation.totalQuantity }} place(s)</div>
-            </div>
-            <div class="text-end">
-                <span class="badge text-bg-{{ reservation.status.color }}">{{ reservation.status.label }}</span>
-                <div class="fw-semibold text-nowrap mt-1">{{ reservation.total|number_format(2, ',', ' ') }} DT</div>
-            </div>
-        </a>
-    {% else %}
-        <p class="text-muted mb-0">Vous n'avez pas encore de réservation.</p>
-    {% endfor %}
+    <h1 class="h3 mb-4">Mes réservations</h1>
+    <div class="d-grid gap-3">
+        {% for reservation in reservations %}
+            {% set event = reservation.event %}
+            <a href="{{ path('app_reservation_show', {reference: reservation.reference}) }}" class="ticket reservation-ticket">
+                <div class="ticket-main">
+                    <div>
+                        <div class="ticket-date">{{ event.startAt|date('d/m') }}</div>
+                        <div class="small text-muted">{{ event.startAt|date('Y, H:i') }}</div>
+                    </div>
+                    <div class="text-break">
+                        <div class="fw-bold">{{ event.title }}</div>
+                        <div class="small text-muted">{{ event.venue.name }}, {{ event.venue.city }}</div>
+                        <div class="small text-muted">{{ reservation.reference }} · {{ reservation.totalQuantity }} place(s)</div>
+                    </div>
+                </div>
+                <div class="ticket-stub d-flex flex-md-column justify-content-between justify-content-md-center align-items-center align-items-md-start gap-2">
+                    <span class="badge text-bg-{{ reservation.status.color }}">{{ reservation.status.label }}</span>
+                    <span class="fw-bold text-nowrap tabular">{{ reservation.total|number_format(2, ',', ' ') }} DT</span>
+                </div>
+            </a>
+        {% else %}
+            <p class="text-muted mb-0">Vous n'avez pas encore de réservation.</p>
+        {% endfor %}
+    </div>
     <div class="mt-3">{{ knp_pagination_render(reservations) }}</div>
 {% endblock %}
