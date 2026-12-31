@@ -38,4 +38,13 @@
             </div>
         {% endfor %}
     </div>
+
+    {% if events %}
+        <h2 class="h4 mt-5 mb-3">Derniers événements</h2>
+        <div class="row g-4">
+            {% for event in events %}
+                <div class="col-md-4">{{ include('event/_card.html.twig') }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
 {% endblock %}

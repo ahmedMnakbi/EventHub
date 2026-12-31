@@ -1,0 +1,16 @@
+<div class="card h-100">
+    {% if event.mainImage %}
+        <img src="{{ asset(event_upload_path ~ '/' ~ event.mainImage) }}" alt="Affiche de {{ event.title }}" class="card-img-top event-card-img" loading="lazy">
+    {% endif %}
+    <div class="card-body">
+        <span class="badge text-bg-primary mb-2">{{ event.category.name }}</span>
+        <h3 class="h5">
+            <a class="stretched-link text-decoration-none" href="{{ path('app_event_show', {id: event.id, slug: event.slug}) }}">{{ event.title }}</a>
+        </h3>
+        <p class="text-muted mb-1"><i class="bi bi-calendar-event"></i> {{ event.startAt|date('d/m/Y H:i') }}</p>
+        <p class="text-muted mb-2"><i class="bi bi-geo-alt"></i> {{ event.venue.name }}, {{ event.venue.city }}</p>
+        {% if event.minPrice is not null %}
+            <strong>À partir de {{ event.minPrice|number_format(2, ',', ' ') }} DT</strong>
+        {% endif %}
+    </div>
+</div>

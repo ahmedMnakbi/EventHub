@@ -81,3 +81,8 @@ main { flex: 1 0 auto; }
     height: 128px;
     object-fit: cover;
 }
+
+.event-card-img {
+    height: 180px;
+    object-fit: cover;
+}

@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ event.title }}{% endblock %}
+
+{% block body %}
+    <h1>{{ event.title }}</h1>
+    <p class="text-muted">
+        {{ event.category.name }} · du {{ event.startAt|date('d/m/Y H:i') }} au {{ event.endAt|date('d/m/Y H:i') }}<br>
+        <i class="bi bi-geo-alt"></i> {{ event.venue.name }}, {{ event.venue.address }}, {{ event.venue.city }}
+    </p>
+    {% if event.isPast %}
+        <div class="alert alert-secondary">Cet événement est terminé.</div>
+    {% endif %}
+
+    <div class="row g-3 mb-4">
+        {% for image in event.images %}
+            <div class="col-6 col-md-4">
+                <a href="{{ asset(event_upload_path ~ '/' ~ image) }}" target="_blank" rel="noopener">
+                    <img src="{{ asset(event_upload_path ~ '/' ~ image) }}" alt="Image {{ loop.index }} de {{ event.title }}" class="img-fluid rounded">
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+
+    <p>{{ event.description|nl2br }}</p>
+
+    <h2 class="h4 mt-4">Billets</h2>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Billet</th><th>Zone</th><th>Prix</th><th>Quantité</th><th></th></tr></thead>
+            <tbody>
+                {% for ticket in event.ticketTypes %}
+                    <tr>
+                        <td>{{ ticket.name }}</td>
+                        <td>{{ ticket.zone.name }}</td>
+                        <td>{{ ticket.price|number_format(2, ',', ' ') }} DT</td>
+                        <td>{{ ticket.quantity }}</td>
+                        {# Étape 6a (Khaled) : remplacer par le formulaire app_cart_add #}
+                        <td><button type="button" class="btn btn-primary btn-sm" disabled>Réserver</button></td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="5" class="text-muted">Aucun billet pour le moment.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
