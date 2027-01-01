@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: DejaVu Sans, sans-serif; color: #10261f; }
+        .ticket { border: 2px solid #0c5140; border-radius: 12px; padding: 30px; text-align: center; }
+        .next { page-break-before: always; }
+    </style>
+</head>
+<body>
+    {% set event = reservation.event %}
+    {% for page in pages %}
+        {% set item = page.ticket.reservationItem %}
+        <div class="ticket {{ not loop.first ? 'next' }}">
+            <h1>{{ event.title }}</h1>
+            <p>{{ event.startAt|date('d/m/Y à H:i') }}<br>{{ event.venue.name }}, {{ event.venue.address }}, {{ event.venue.city }}</p>
+            <h2>{{ item.ticketType.name }} · {{ item.ticketType.zone.name }}</h2>
+            <p>{{ reservation.user.firstName }} {{ reservation.user.lastName }} · billet {{ loop.index }} / {{ loop.length }}</p>
+            <img src="{{ page.qr }}" width="220" alt="QR code">
+            <p>{{ page.ticket.serial }}<br>Réservation {{ reservation.reference }}</p>
+        </div>
+    {% endfor %}
+</body>
+</html>

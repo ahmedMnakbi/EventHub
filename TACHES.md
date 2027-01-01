@@ -102,10 +102,10 @@ Cochez vos tâches (`[x]`) dans la même Pull Request que le code.
 
 ### Étape 6c : tickets (`feature/tickets`), après 6b
 
-- [ ] Entité `Ticket` : numéro de série unique et non devinable, migration
-- [ ] Un ticket par place, créé quand la réservation est confirmée (une seule fois)
-- [ ] QR code et PDF (par exemple `endroid/qr-code` et `dompdf/dompdf`)
-- [ ] Téléchargement réservé au propriétaire, PDF stockés hors du dossier `public`
+- [x] Entité `Ticket` : numéro de série unique et non devinable, migration
+- [x] Un ticket par place, créé quand la réservation est confirmée (une seule fois)
+- [x] QR code et PDF (par exemple `endroid/qr-code` et `dompdf/dompdf`)
+- [x] Téléchargement réservé au propriétaire, PDF stockés hors du dossier `public`
 
 **Terminé quand :** une réservation de 3 places donne 3 tickets, et un autre client ne peut pas les télécharger.
 
