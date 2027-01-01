@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Événements{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Événements</h1>
+
+    <form method="get" action="{{ path('app_event_index') }}" class="row g-2 mb-4">
+        <div class="col-md-4">
+            <input type="search" name="q" value="{{ filters.q }}" class="form-control" placeholder="Mot-clé" aria-label="Mot-clé">
+        </div>
+        <div class="col-md-4">
+            <select name="categorie" class="form-select" aria-label="Catégorie">
+                <option value="">Toutes les catégories</option>
+                {% for category in categories %}
+                    <option value="{{ category.id }}" {{ filters.categorie == category.id ? 'selected' }}>{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <select name="ville" class="form-select" aria-label="Ville">
+                <option value="">Toutes les villes</option>
+                {% for city in cities %}
+                    <option value="{{ city }}" {{ filters.ville == city ? 'selected' }}>{{ city }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="du">Du</label>
+            <input type="date" id="du" name="du" value="{{ filters.du }}" class="form-control">
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="au">Au</label>
+            <input type="date" id="au" name="au" value="{{ filters.au }}" class="form-control">
+        </div>
+        <div class="col-6 col-md-2">
+            <label class="form-label" for="prix">Prix max (DT)</label>
+            <input type="number" min="0" step="0.01" id="prix" name="prix" value="{{ filters.prix }}" class="form-control">
+        </div>
+        <div class="col-6 col-md-2">
+            <label class="form-label" for="tri">Trier par</label>
+            <select id="tri" name="tri" class="form-select">
+                {% for value, label in {date: 'Date proche', date_desc: 'Date lointaine', titre: 'Titre', prix: 'Prix'} %}
+                    <option value="{{ value }}" {{ filters.tri == value ? 'selected' }}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Filtrer</button>
+        </div>
+    </form>
+
+    <div class="row g-4">
+        {% for event in events %}
+            <div class="col-sm-6 col-lg-4">{{ include('event/_card.html.twig') }}</div>
+        {% else %}
+            <p class="text-muted">Aucun événement ne correspond à votre recherche.</p>
+        {% endfor %}
+    </div>
+
+    <div class="mt-4">{{ knp_pagination_render(events) }}</div>
+{% endblock %}
