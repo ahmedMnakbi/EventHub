@@ -2,24 +2,25 @@
 
 {% block body %}
     {% set route = app.current_route %}
-    <div class="row g-4">
+    <div class="row g-3 g-lg-4">
         <aside class="col-lg-3">
-            <div class="card p-3">
-                <div class="text-center mb-3">
-                    <i class="bi bi-person-circle fs-1 text-primary"></i>
-                    <div class="fw-semibold">{{ app.user.fullName }}</div>
-                    <div class="small text-muted">{{ app.user.email }}</div>
-                </div>
-                <nav class="nav nav-pills flex-column">
-                    <a class="nav-link {{ route == 'app_account' ? 'active' }}" href="{{ path('app_account') }}"><i class="bi bi-person"></i> Mon profil</a>
-                    <a class="nav-link {{ route == 'app_account_edit' ? 'active' }}" href="{{ path('app_account_edit') }}"><i class="bi bi-pencil"></i> Modifier mes infos</a>
-                    <a class="nav-link {{ route == 'app_account_password' ? 'active' }}" href="{{ path('app_account_password') }}"><i class="bi bi-key"></i> Mot de passe</a>
-                    <span class="nav-link disabled"><i class="bi bi-ticket"></i> Mes réservations <span class="badge text-bg-light">étape 6</span></span>
-                </nav>
+            <div class="mb-3 px-1 d-none d-lg-block">
+                <div class="fw-bold text-break">{{ app.user.fullName }}</div>
+                <div class="small text-muted text-break">{{ app.user.email }}</div>
             </div>
+            <nav class="account-nav" aria-label="Mon compte">
+                {% for item in [
+                    {route: 'app_reservation_index', active: route starts with 'app_reservation' or route starts with 'app_payment', icon: 'bi-ticket', label: 'Mes réservations'},
+                    {route: 'app_account', active: route == 'app_account', icon: 'bi-person', label: 'Mon profil'},
+                    {route: 'app_account_edit', active: route == 'app_account_edit', icon: 'bi-pencil', label: 'Modifier mes infos'},
+                    {route: 'app_account_password', active: route == 'app_account_password', icon: 'bi-key', label: 'Mot de passe'}
+                ] %}
+                    <a class="nav-link {{ item.active ? 'active' }}" {{ item.active ? 'aria-current="page"' }} href="{{ path(item.route) }}"><i class="bi {{ item.icon }}" aria-hidden="true"></i> {{ item.label }}</a>
+                {% endfor %}
+            </nav>
         </aside>
         <section class="col-lg-9">
-            <div class="card p-4">
+            <div class="card p-3 p-md-4">
                 {% block account_content %}{% endblock %}
             </div>
         </section>

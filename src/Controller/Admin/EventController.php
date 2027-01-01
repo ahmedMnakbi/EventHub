@@ -7,6 +7,7 @@ use App\Enum\EventStatus;
 use App\Form\EventType;
 use App\Repository\CategoryRepository;
 use App\Repository\EventRepository;
+use App\Repository\ReservationItemRepository;
 use App\Service\FileUploader;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
@@ -112,7 +113,7 @@ class EventController extends AbstractController
     }
 
     #[Route('/{id<\d+>}/supprimer', name: 'admin_event_delete', methods: ['POST'])]
-    public function delete(Request $request, Event $event, EntityManagerInterface $entityManager): Response
+    public function delete(Request $request, Event $event, EntityManagerInterface $entityManager, ReservationItemRepository $reservationItemRepository): Response
     {
         if (!$this->isCsrfTokenValid('delete-event-'.$event->getId(), $request->getPayload()->getString('_token'))) {
             $this->addFlash('danger', 'Jeton de sécurité invalide, suppression annulée.');
@@ -120,7 +121,11 @@ class EventController extends AbstractController
             return $this->redirectToRoute('admin_event_index');
         }
 
-        // Step 6 (reservations) adds: refuse when the event has reservations (cancel it instead).
+        if ($reservationItemRepository->isEventReserved($event)) {
+            $this->addFlash('danger', sprintf('Impossible de supprimer « %s » : il a des réservations. Passez plutôt son statut à « %s ».', $event->getTitle(), EventStatus::Cancelled->label()));
+
+            return $this->redirectToRoute('admin_event_show', ['id' => $event->getId()]);
+        }
 
         $images = $event->getImages();
         $entityManager->remove($event);

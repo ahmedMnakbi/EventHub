@@ -27,16 +27,27 @@
     <h2 class="h4 mt-4">Billets</h2>
     <div class="table-responsive">
         <table class="table align-middle">
-            <thead><tr><th>Billet</th><th>Zone</th><th>Prix</th><th>Quantité</th><th></th></tr></thead>
+            <thead><tr><th>Billet</th><th>Zone</th><th>Prix</th><th>Places restantes</th><th></th></tr></thead>
             <tbody>
                 {% for ticket in event.ticketTypes %}
                     <tr>
                         <td>{{ ticket.name }}</td>
                         <td>{{ ticket.zone.name }}</td>
                         <td>{{ ticket.price|number_format(2, ',', ' ') }} DT</td>
-                        <td>{{ ticket.quantity }}</td>
-                        {# Étape 6a (Khaled) : remplacer par le formulaire app_cart_add #}
-                        <td><button type="button" class="btn btn-primary btn-sm" disabled>Réserver</button></td>
+                        {% set left = remaining[ticket.id] %}
+                        <td>{{ left > 0 ? left : 'Complet' }}</td>
+                        <td>
+                            {% if event.bookable and left > 0 %}
+                                <form method="post" action="{{ path('app_cart_add', {id: ticket.id}) }}" class="d-flex gap-1">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('cart-add-' ~ ticket.id) }}">
+                                    <input type="number" name="quantity" value="1" min="1" max="{{ min(left, max_places) }}" required
+                                           class="form-control form-control-sm cart-quantity" aria-label="Nombre de places {{ ticket.name }}">
+                                    <button type="submit" class="btn btn-primary btn-sm">Réserver</button>
+                                </form>
+                            {% else %}
+                                <button type="button" class="btn btn-primary btn-sm" disabled>Réserver</button>
+                            {% endif %}
+                        </td>
                     </tr>
                 {% else %}
                     <tr><td colspan="5" class="text-muted">Aucun billet pour le moment.</td></tr>

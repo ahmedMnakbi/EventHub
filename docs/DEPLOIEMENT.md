@@ -30,7 +30,7 @@ Informations relevées en décembre 2026, à vérifier avant l'inscription.
 Dans l'interface d'administration d'alwaysdata :
 
 1. Créez un compte avec l'offre gratuite.
-2. **Environnement → PHP** : choisissez PHP 8.2 ou plus récent, et ajoutez `extension = intl.so` aux réglages de `php.ini`. Les autres extensions nécessaires (`gd`, `pdo_mysql`, `mbstring`, `zip`…) sont déjà actives.
+2. **Environnement → PHP** : choisissez PHP 8.2 ou plus récent, et ajoutez `extension = intl.so` et `extension = bcmath.so` aux réglages de `php.ini` ([extensions](https://help.alwaysdata.com/en/docs/web-hosting/languages/php/extensions/)). `bcmath` sert au calcul exact des prix ; sa présence n'est pas documentée, d'où la vérification à l'étape 2. Les autres extensions nécessaires (`gd`, `pdo_mysql`, `mbstring`, `zip`…) sont déjà actives.
 3. **Bases de données → MySQL** : créez une base et un utilisateur qui n'a accès qu'à cette base, avec un mot de passe long. Notez les noms exacts affichés.
 
 ### 2. Récupérer le code
@@ -39,8 +39,8 @@ Connectez-vous en SSH avec l'utilisateur créé en même temps que le compte :
 
 ```bash
 ssh VOTRE_COMPTE@ssh-VOTRE_COMPTE.alwaysdata.net
-php -v                  # 8.2 ou plus
-php -m | grep intl      # doit afficher intl
+php -v                           # 8.2 ou plus
+php -m | grep -E 'intl|bcmath'   # doit afficher les deux
 git clone https://github.com/ahmedMnakbi/EventHub.git ~/eventhub
 cd ~/eventhub
 ```
@@ -153,6 +153,29 @@ SYMFONY_TRUSTED_HEADERS=x-forwarded-for,x-forwarded-proto
 
 Plusieurs adresses se séparent par des virgules. Ne mettez jamais `0.0.0.0/0` ni `REMOTE_ADDR` : n'importe qui pourrait alors se faire passer pour une autre adresse IP et contourner la limite de tentatives de connexion.
 
+### 8. Activer le paiement Stripe (mode test)
+
+À faire une fois le site accessible en HTTPS. Sans ces réglages, le site fonctionne, mais « Payer » affiche que le paiement n'est pas disponible.
+
+1. Dans le tableau de bord Stripe, en **environnement de test**, créez un webhook vers `https://VOTRE_COMPTE.alwaysdata.net/paiement/webhook`, avec deux événements seulement : `checkout.session.completed` et `checkout.session.expired`.
+2. Ajoutez à `.env.local` la clé secrète de test et le secret de **ce** webhook. Celui affiché par `stripe listen` ne sert qu'en local :
+
+   ```dotenv
+   STRIPE_SECRET_KEY=sk_test_...
+   STRIPE_WEBHOOK_SECRET=whsec_...
+   ```
+
+   Une clé de production est refusée par l'application. Ne changez pas `STRIPE_CURRENCY`, qui doit rester en minuscules (`eur`).
+3. Lancez `php bin/console cache:clear`, puis payez une réservation avec la carte `4242 4242 4242 4242` : elle doit passer à « Confirmée » en quelques secondes.
+
+### 9. Annuler les réservations impayées
+
+Leurs places reviennent en vente toutes seules au bout de 100 minutes. Une tâche planifiée met aussi à jour leur statut. Dans **Avancé → Tâches planifiées** ([documentation](https://help.alwaysdata.com/en/docs/web-hosting/tasks/)), ajoutez une commande, toutes les 15 minutes :
+
+```bash
+php $HOME/eventhub/bin/console app:cancel-unpaid-reservations
+```
+
 ### Ce que la production ajoute
 
 Le fichier `config/packages/production.yaml` n'agit qu'en mode `prod` :
@@ -241,6 +264,7 @@ Les fixtures ne sont pas installées en production, et `doctrine:fixtures:load` 
 - [ ] `/uploads/events/test.php` renvoie 403 : le `.htaccess` des uploads est bien actif
 - [ ] `/verif.php` renvoie 404
 - [ ] Une image ajoutée à un événement s'affiche
+- [ ] Une réservation payée avec la carte de test passe à « Confirmée », et son annulation la rembourse
 - [ ] `php bin/console doctrine:migrations:up-to-date` répond que tout est à jour
 
 ## Problèmes fréquents
@@ -258,4 +282,6 @@ Regardez d'abord `var/log/prod-….log`, puis `~/admin/logs/apache/apache.log` s
 | `mysql` ou `mysqldump` : commande introuvable | Utiliser `mariadb` et `mariadb-dump`, avec les mêmes options |
 | `Access denied for user` | Identifiants de `DATABASE_URL`, ou caractère spécial non encodé |
 | `composer install` s'arrête avec `Killed` | Mémoire insuffisante : lancer la commande sur son PC dans une copie propre du projet, puis envoyer le dossier `vendor/` en SFTP |
+| `composer install` réclame `ext-bcmath` | Ajouter `extension = bcmath.so` à `php.ini`, puis se reconnecter en SSH |
+| Le paiement réussit, mais la réservation reste « En attente » | Webhook : vérifier son adresse et `STRIPE_WEBHOOK_SECRET`, puis les réponses reçues dans le tableau de bord Stripe |
 | « Compte suspendu » | Se connecter à l'interface d'administration d'alwaysdata |

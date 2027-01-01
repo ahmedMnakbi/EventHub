@@ -1,0 +1,23 @@
+{% extends 'account/_layout.html.twig' %}
+
+{% block title %}Paiement{% endblock %}
+
+{% block account_content %}
+    <div class="text-center py-3">
+        {% if reservation.status.value == 'confirmed' %}
+            <i class="bi bi-check-circle fs-1 text-success"></i>
+            <h1 class="h4 mt-3">Paiement réussi</h1>
+            <p>Votre réservation {{ reservation.reference }} est confirmée.</p>
+        {% elseif reservation.status.value == 'pending' %}
+            <i class="bi bi-hourglass-split fs-1 text-warning"></i>
+            <h1 class="h4 mt-3">Confirmation en cours</h1>
+            <p>Nous attendons la confirmation de Stripe. Elle arrive en général en quelques secondes.</p>
+            <p><a href="{{ path('app_payment_success', {reference: reservation.reference}) }}" class="btn btn-outline-primary"><i class="bi bi-arrow-repeat"></i> Actualiser</a></p>
+        {% else %}
+            <i class="bi bi-x-circle fs-1 text-danger"></i>
+            <h1 class="h4 mt-3">Réservation annulée</h1>
+            <p>Cette réservation est annulée. Si vous l'avez payée, votre paiement est remboursé.</p>
+        {% endif %}
+        <a href="{{ path('app_reservation_show', {reference: reservation.reference}) }}" class="btn btn-primary">Voir ma réservation</a>
+    </div>
+{% endblock %}

@@ -3,9 +3,11 @@
 namespace App\Controller;
 
 use App\Controller\Admin\SafePaginationTrait;
+use App\Entity\Reservation;
 use App\Enum\EventStatus;
 use App\Repository\CategoryRepository;
 use App\Repository\EventRepository;
+use App\Repository\TicketTypeRepository;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -50,7 +52,7 @@ class EventController extends AbstractController
     }
 
     #[Route('/{id}-{slug}', name: 'app_event_show', requirements: ['id' => '\\d{1,9}', 'slug' => '[A-Za-z0-9-]+'], methods: ['GET'])]
-    public function show(int $id, string $slug, EventRepository $events): Response
+    public function show(int $id, string $slug, EventRepository $events, TicketTypeRepository $ticketTypes): Response
     {
         $event = $events->findOneBy(['id' => $id, 'status' => EventStatus::Published]);
         if ($event === null) {
@@ -60,7 +62,11 @@ class EventController extends AbstractController
             return $this->redirectToRoute('app_event_show', ['id' => $id, 'slug' => $event->getSlug()], 301);
         }
 
-        return $this->render('event/show.html.twig', ['event' => $event]);
+        return $this->render('event/show.html.twig', [
+            'event' => $event,
+            'remaining' => $ticketTypes->getRemainingByEvent($event),
+            'max_places' => Reservation::MAX_PLACES,
+        ]);
     }
 
     /** Returns null for an empty or malformed date (the filter is then ignored). */

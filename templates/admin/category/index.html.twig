@@ -13,13 +13,13 @@
         {{ include('admin/_search_bar.html.twig', {placeholder: 'Rechercher une catégorie…'}) }}
 
         <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
+            <table class="table table-hover align-middle mb-0 table-stack">
                 <thead class="table-light">
                     <tr>
                         <th class="col-icon"></th>
                         <th>{{ knp_pagination_sortable(categories, 'Nom', 'c.name') }}</th>
                         <th class="d-none d-md-table-cell">Description</th>
-                        <th class="d-none d-sm-table-cell">{{ knp_pagination_sortable(categories, 'Créée le', 'c.createdAt') }}</th>
+                        <th>{{ knp_pagination_sortable(categories, 'Créée le', 'c.createdAt') }}</th>
                         <th class="text-end">Actions</th>
                     </tr>
                 </thead>
@@ -27,13 +27,13 @@
                     {% for category in categories %}
                         <tr>
                             <td><i class="bi {{ category.icon ?: 'bi-tag' }} fs-5 text-primary"></i></td>
-                            <td>
+                            <td class="cell-main">
                                 <div class="fw-semibold">{{ category.name }}</div>
                                 <div class="small text-muted">{{ category.slug }}</div>
                             </td>
                             <td class="d-none d-md-table-cell text-muted">{{ category.description|default('—')|u.truncate(70, '…') }}</td>
                             <td class="d-none d-sm-table-cell">{{ category.createdAt|date('d/m/Y') }}</td>
-                            <td class="text-end text-nowrap">
+                            <td class="cell-actions text-end text-nowrap">
                                 <a href="{{ path('admin_category_edit', {id: category.id}) }}" class="btn btn-sm btn-outline-primary" title="Modifier"><i class="bi bi-pencil"></i></a>
                                 {{ include('admin/_delete_form.html.twig', {
                                     action: path('admin_category_delete', {id: category.id}),
@@ -43,7 +43,7 @@
                             </td>
                         </tr>
                     {% else %}
-                        <tr><td colspan="5" class="text-center text-muted py-4">Aucune catégorie trouvée.</td></tr>
+                        <tr><td colspan="5" class="cell-empty text-center text-muted py-4">Aucune catégorie trouvée.</td></tr>
                     {% endfor %}
                 </tbody>
             </table>

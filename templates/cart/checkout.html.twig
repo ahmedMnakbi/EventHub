@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Valider la réservation{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h1 class="h3 mb-4">Valider ma réservation</h1>
+            <div class="card p-3 p-md-4">
+                <h2 class="h5 mb-1">{{ event.title }}</h2>
+                <p class="small text-muted">
+                    <i class="bi bi-calendar-event"></i> {{ event.startAt|date('d/m/Y à H:i') }}
+                    · <i class="bi bi-geo-alt"></i> {{ event.venue.name }} ({{ event.venue.city }})
+                </p>
+                <ul class="list-group list-group-flush mb-3">
+                    {% for line in lines %}
+                        <li class="list-group-item px-0 d-flex justify-content-between gap-3">
+                            <span>{{ line.quantity }} × {{ line.ticketType.name }} <span class="small text-muted">({{ line.ticketType.zone.name }})</span></span>
+                            <span class="text-nowrap">{{ line.subtotal|number_format(2, ',', ' ') }} DT</span>
+                        </li>
+                    {% endfor %}
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-baseline">
+                        <span class="fw-semibold">Total</span><span class="ticket-total text-nowrap">{{ total|number_format(2, ',', ' ') }} DT</span>
+                    </li>
+                </ul>
+                <p class="small text-muted">Réservation au nom de {{ app.user.fullName }} ({{ app.user.email }}). Elle peut être annulée jusqu'au début de l'événement.</p>
+                <form method="post" action="{{ path('app_checkout_confirm') }}" class="d-flex flex-wrap gap-2">
+                    <input type="hidden" name="_token" value="{{ csrf_token('checkout') }}">
+                    <button type="submit" class="btn btn-primary">Confirmer la réservation</button>
+                    <a href="{{ path('app_cart') }}" class="btn btn-link">Modifier le panier</a>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

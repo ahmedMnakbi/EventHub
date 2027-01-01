@@ -13,7 +13,7 @@ final class TicketQrCodeGenerator
     {
         if (trim($payload) === '') {
             throw new \InvalidArgumentException(
-                'Le contenu du QR code ne peut pas Ãªtre vide.'
+                'Le contenu du QR code ne peut pas être vide.'
             );
         }
 

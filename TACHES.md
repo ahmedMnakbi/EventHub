@@ -51,27 +51,27 @@ Cochez vos tâches (`[x]`) dans la même Pull Request que le code.
 
 ### Étape 6a : panier et réservations (`feature/reservations`), **prioritaire**
 
-- [ ] Énumération `ReservationStatus` (en attente, confirmée, annulée)
-- [ ] Entités `Reservation` et `ReservationItem`, avec leur migration
-- [ ] Calcul des places restantes : quantité − billets des réservations non annulées
-- [ ] Panier en session, pour **un seul événement** : ajouter, modifier, retirer, vider
-- [ ] Validation du panier dans une **transaction** avec verrou, pour éviter la survente
-- [ ] Prix relus en base et copiés dans `unitPrice`, jamais reçus du navigateur
-- [ ] « Mes réservations » : liste, détail, annulation si l'événement n'a pas eu lieu
-- [ ] `ReservationVoter` : un client ne voit que ses réservations
-- [ ] Refuser la suppression d'un événement, d'un billet ou d'une zone déjà réservés (voir les commentaires « Step 6 » dans `EventController` et `TicketTypeController`)
+- [x] Énumération `ReservationStatus` (en attente, confirmée, annulée)
+- [x] Entités `Reservation` et `ReservationItem`, avec leur migration
+- [x] Calcul des places restantes : quantité − billets des réservations non annulées
+- [x] Panier en session, pour **un seul événement** : ajouter, modifier, retirer, vider
+- [x] Validation du panier dans une **transaction** avec verrou, pour éviter la survente
+- [x] Prix relus en base et copiés dans `unitPrice`, jamais reçus du navigateur
+- [x] « Mes réservations » : liste, détail, annulation si l'événement n'a pas eu lieu
+- [x] `ReservationVoter` : un client ne voit que ses réservations
+- [x] Refuser la suppression d'un événement, d'un billet ou d'une zone déjà réservés (voir les commentaires « Step 6 » dans `EventController` et `TicketTypeController`)
 
 **Terminé quand :** un client réserve, retrouve sa réservation et l'annule ; les places reviennent en vente ; l'URL de la réservation d'un autre client renvoie 403.
 
 ### Étape 6b : paiement Stripe (`feature/paiement`)
 
 - [ ] Valider la devise de test avec le professeur (Stripe ne gère pas le dinar)
-- [ ] Compte Stripe en mode test, clés dans `.env.local` (**jamais dans git**)
-- [ ] Énumération `PaymentStatus`, entité `Payment`, migration
-- [ ] Redirection vers Stripe Checkout, avec le montant calculé côté serveur (autoriser `https://checkout.stripe.com` dans `form-action` de la CSP, et mettre `data-turbo="false"` sur le formulaire)
-- [ ] Webhook avec **vérification de la signature** : c'est lui qui confirme la réservation
-- [ ] Pages de retour « paiement réussi » et « paiement annulé »
-- [ ] Choisir que faire d'une réservation jamais payée (annulation après un délai, sinon ses places restent bloquées)
+- [x] Compte Stripe en mode test, clés dans `.env.local` (**jamais dans git**)
+- [x] Énumération `PaymentStatus`, entité `Payment`, migration
+- [x] Redirection vers Stripe Checkout, avec le montant calculé côté serveur (autoriser `https://checkout.stripe.com` dans `form-action` de la CSP, et mettre `data-turbo="false"` sur le formulaire)
+- [x] Webhook avec **vérification de la signature** : c'est lui qui confirme la réservation
+- [x] Pages de retour « paiement réussi » et « paiement annulé »
+- [x] Choisir que faire d'une réservation jamais payée (annulation après un délai, sinon ses places restent bloquées)
 
 **Terminé quand :** la carte de test confirme la réservation, et un faux appel au webhook est refusé.
 
@@ -92,11 +92,11 @@ Cochez vos tâches (`[x]`) dans la même Pull Request que le code.
 
 ### Étape 5 : catalogue (`feature/catalogue`), **à commencer tout de suite**
 
-- [ ] Liste des événements **publiés et non passés**, avec pagination
-- [ ] Recherche et filtres : mot-clé, catégorie, ville, période, prix maximum
-- [ ] Tri limité à une liste autorisée de colonnes
-- [ ] Page détail : galerie d'images, lieu, dates, billets avec zone et prix
-- [ ] Prix « à partir de », derniers événements sur la page d'accueil
+- [x] Liste des événements **publiés et non passés**, avec pagination
+- [x] Recherche et filtres : mot-clé, catégorie, ville, période, prix maximum
+- [x] Tri limité à une liste autorisée de colonnes
+- [x] Page détail : galerie d'images, lieu, dates, billets avec zone et prix
+- [x] Prix « à partir de », derniers événements sur la page d'accueil
 
 **Terminé quand :** un brouillon est introuvable, même par son URL (404), et `' OR 1=1 --` ou `%` dans la recherche ne renvoient rien d'anormal.
 

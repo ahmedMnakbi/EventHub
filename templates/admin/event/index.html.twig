@@ -20,7 +20,7 @@
                         {% endfor %}
                     </select>
                 </div>
-                <div class="col-sm-6 col-xl-2">
+                <div class="col-sm-6 col-xl-3">
                     <select name="status" class="form-select" aria-label="Statut">
                         <option value="">Tous les statuts</option>
                         {% for s in statuses %}
@@ -32,14 +32,14 @@
         {% endembed %}
 
         <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
+            <table class="table table-hover align-middle mb-0 table-stack">
                 <thead class="table-light">
                     <tr>
                         <th class="col-thumb"></th>
                         <th>{{ knp_pagination_sortable(events, 'Titre', 'e.title') }}</th>
-                        <th class="d-none d-md-table-cell">{{ knp_pagination_sortable(events, 'Lieu', 'v.city') }}</th>
+                        <th>{{ knp_pagination_sortable(events, 'Lieu', 'v.city') }}</th>
                         <th>{{ knp_pagination_sortable(events, 'Date', 'e.startAt') }}</th>
-                        <th class="d-none d-sm-table-cell">{{ knp_pagination_sortable(events, 'Statut', 'e.status') }}</th>
+                        <th>{{ knp_pagination_sortable(events, 'Statut', 'e.status') }}</th>
                         <th class="text-end">Actions</th>
                     </tr>
                 </thead>
@@ -53,20 +53,20 @@
                                     <span class="event-thumb d-inline-flex align-items-center justify-content-center bg-light text-muted"><i class="bi bi-image"></i></span>
                                 {% endif %}
                             </td>
-                            <td>
+                            <td class="cell-main">
                                 <a href="{{ path('admin_event_show', {id: event.id}) }}" class="fw-semibold text-decoration-none">{{ event.title }}</a>
                                 <div class="small text-muted"><i class="bi {{ event.category.icon ?: 'bi-tag' }}"></i> {{ event.category.name }}</div>
                             </td>
-                            <td class="d-none d-md-table-cell">
+                            <td>
                                 {{ event.venue.name }}
                                 <div class="small text-muted">{{ event.venue.city }}</div>
                             </td>
                             <td class="text-nowrap">
                                 {{ event.startAt|date('d/m/Y') }}
-                                <div class="small text-muted">{{ event.startAt|date('H:i') }}{% if event.past %} · <span class="text-warning">passé</span>{% endif %}</div>
+                                <div class="small text-muted">{{ event.startAt|date('H:i') }}{% if event.past %} · <span class="fw-semibold">passé</span>{% endif %}</div>
                             </td>
-                            <td class="d-none d-sm-table-cell"><span class="badge text-bg-{{ event.status.color }}">{{ event.status.label }}</span></td>
-                            <td class="text-end text-nowrap">
+                            <td><span class="badge text-bg-{{ event.status.color }}">{{ event.status.label }}</span></td>
+                            <td class="cell-actions text-end text-nowrap">
                                 <a href="{{ path('admin_event_show', {id: event.id}) }}" class="btn btn-sm btn-outline-secondary" title="Détails et billets"><i class="bi bi-eye"></i></a>
                                 <a href="{{ path('admin_event_edit', {id: event.id}) }}" class="btn btn-sm btn-outline-primary" title="Modifier"><i class="bi bi-pencil"></i></a>
                                 {{ include('admin/_delete_form.html.twig', {
@@ -77,7 +77,7 @@
                             </td>
                         </tr>
                     {% else %}
-                        <tr><td colspan="6" class="text-center text-muted py-4">Aucun événement trouvé.</td></tr>
+                        <tr><td colspan="6" class="cell-empty text-center text-muted py-4">Aucun événement trouvé.</td></tr>
                     {% endfor %}
                 </tbody>
             </table>
