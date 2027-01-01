@@ -10,6 +10,7 @@ use App\Enum\ReservationStatus;
 use App\Exception\PaymentException;
 use App\Repository\PaymentRepository;
 use App\Repository\TicketTypeRepository;
+use App\Service\ticket\TicketIssuer;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
@@ -29,6 +30,7 @@ class PaymentService
         private readonly PaymentRepository $paymentRepository,
         private readonly TicketTypeRepository $ticketTypeRepository,
         private readonly LoggerInterface $logger,
+        private readonly TicketIssuer $ticketIssuer,
         #[Autowire(env: 'STRIPE_CURRENCY')]
         private readonly string $currency,
     ) {
@@ -95,6 +97,7 @@ class PaymentService
 
             $payment->markPaid();
             $reservation->setStatus($this->canConfirm($reservation) ? ReservationStatus::Confirmed : ReservationStatus::Cancelled);
+            $this->ticketIssuer->issue($reservation);
         });
 
         // Paid too late (reservation cancelled, places sold to someone else): give the money back.

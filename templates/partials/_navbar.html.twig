@@ -8,7 +8,7 @@
         <div class="collapse navbar-collapse" id="mainNav">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link {{ route == 'app_home' ? 'active' }}" href="{{ path('app_home') }}">Accueil</a></li>
-                {# Le lien "Événements" sera ajouté à l'étape 5 #}
+                <li class="nav-item"><a class="nav-link {{ route starts with 'app_event_' ? 'active' }}" href="{{ path('app_event_index') }}">Événements</a></li>
             </ul>
             <ul class="navbar-nav ms-auto align-items-lg-center">
                 <li class="nav-item">

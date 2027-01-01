@@ -412,3 +412,8 @@ dt { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
     .btn, .btn:active { transition: none; transform: none; }
 }
+
+.event-card-img {
+    height: 180px;
+    object-fit: cover;
+}

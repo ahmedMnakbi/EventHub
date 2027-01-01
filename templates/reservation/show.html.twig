@@ -55,6 +55,9 @@
             <span>Total</span><span class="text-nowrap">{{ reservation.total|number_format(2, ',', ' ') }} DT</span>
         </li>
     </ul>
+    {% if reservation.status.value == 'confirmed' %}
+        <p><a href="{{ path('app_ticket_download', {reference: reservation.reference}) }}" class="btn btn-primary" data-turbo="false"><i class="bi bi-download"></i> Télécharger mes billets (PDF)</a></p>
+    {% endif %}
     {% if reservation.cancellable %}
         <form method="post" action="{{ path('app_reservation_cancel', {reference: reservation.reference}) }}"
               data-controller="confirm" data-action="submit->confirm#ask" data-confirm-message-value="Annuler cette réservation ? Vos places seront remises en vente{{ payment and payment.status.value == 'paid' ? ' et votre paiement remboursé' }}.">

@@ -92,20 +92,20 @@ Cochez vos tâches (`[x]`) dans la même Pull Request que le code.
 
 ### Étape 5 : catalogue (`feature/catalogue`), **à commencer tout de suite**
 
-- [ ] Liste des événements **publiés et non passés**, avec pagination
-- [ ] Recherche et filtres : mot-clé, catégorie, ville, période, prix maximum
-- [ ] Tri limité à une liste autorisée de colonnes
-- [ ] Page détail : galerie d'images, lieu, dates, billets avec zone et prix
-- [ ] Prix « à partir de », derniers événements sur la page d'accueil
+- [x] Liste des événements **publiés et non passés**, avec pagination
+- [x] Recherche et filtres : mot-clé, catégorie, ville, période, prix maximum
+- [x] Tri limité à une liste autorisée de colonnes
+- [x] Page détail : galerie d'images, lieu, dates, billets avec zone et prix
+- [x] Prix « à partir de », derniers événements sur la page d'accueil
 
 **Terminé quand :** un brouillon est introuvable, même par son URL (404), et `' OR 1=1 --` ou `%` dans la recherche ne renvoient rien d'anormal.
 
 ### Étape 6c : tickets (`feature/tickets`), après 6b
 
-- [ ] Entité `Ticket` : numéro de série unique et non devinable, migration
-- [ ] Un ticket par place, créé quand la réservation est confirmée (une seule fois)
-- [ ] QR code et PDF (par exemple `endroid/qr-code` et `dompdf/dompdf`)
-- [ ] Téléchargement réservé au propriétaire, PDF stockés hors du dossier `public`
+- [x] Entité `Ticket` : numéro de série unique et non devinable, migration
+- [x] Un ticket par place, créé quand la réservation est confirmée (une seule fois)
+- [x] QR code et PDF (par exemple `endroid/qr-code` et `dompdf/dompdf`)
+- [x] Téléchargement réservé au propriétaire, PDF stockés hors du dossier `public`
 
 **Terminé quand :** une réservation de 3 places donne 3 tickets, et un autre client ne peut pas les télécharger.
 

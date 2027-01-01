@@ -2,6 +2,7 @@
 
 namespace App\Service;
 
+use App\Service\ticket\TicketIssuer;
 use App\Entity\Event;
 use App\Entity\Reservation;
 use App\Entity\User;
@@ -16,6 +17,7 @@ use Doctrine\ORM\EntityManagerInterface;
 class ReservationService
 {
     public function __construct(
+        private readonly TicketIssuer $ticketIssuer,
         private readonly EntityManagerInterface $entityManager,
         private readonly Cart $cart,
         private readonly PaymentService $paymentService,
@@ -44,6 +46,9 @@ class ReservationService
             $event = $this->entityManager->find(Event::class, $eventId, LockMode::PESSIMISTIC_WRITE);
             $reservation = $this->build($user, $event);
             $this->entityManager->persist($reservation);
+            $this->entityManager->flush();
+            // Free reservations are already confirmed here.
+            $this->ticketIssuer->issue($reservation);
             $this->entityManager->flush();
             $this->entityManager->commit();
         } catch (\Throwable $e) {
